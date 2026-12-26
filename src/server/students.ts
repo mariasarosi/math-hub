@@ -20,6 +20,13 @@ export async function getStudent(id: string) {
   return student ?? null;
 }
 
+/** False only in a new app, before the teacher makes the first account. */
+export async function hasTeacher() {
+  const db = await getDb();
+  const [teacher] = await db.select({ id: users.id }).from(users).where(eq(users.role, "teacher")).limit(1);
+  return Boolean(teacher);
+}
+
 /** Everything about how a student is doing. Only chapters for the student's own exam count. */
 export async function getProgress(student: CurrentUser) {
   const [allChapters, attempts] = await Promise.all([listChapters(student), listStudentAttempts(student.id)]);

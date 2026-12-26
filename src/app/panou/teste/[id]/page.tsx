@@ -34,14 +34,14 @@ export default async function TestPage({ params }: { params: Promise<{ id: strin
       </PageHeader>
 
       <section>
-        <h2 className="mb-4 text-2xl font-medium">Elevi</h2>
+        <h2 className="section-title">Elevi</h2>
         {attempts.length > 0 && (
-          <ul className="card mb-6 divide-y divide-line">
+          <ul className="card mb-6 divide-y divide-line overflow-hidden">
             {attempts.map((attempt) => (
               <li key={attempt.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5">
                 <Avatar name={attempt.studentName} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-lg font-semibold">{attempt.studentName}</p>
+                  <p className="font-semibold">{attempt.studentName}</p>
                   <p className="text-muted">
                     {attempt.submittedAt ? `Predat pe ${formatDate(attempt.submittedAt)}` : attempt.startedAt ? "Lucrează acum" : `Primit pe ${formatDate(attempt.assignedAt)}`}
                   </p>
@@ -59,7 +59,7 @@ export default async function TestPage({ params }: { params: Promise<{ id: strin
         {available.length > 0 ? (
           <form action={assignTest.bind(null, id)} className="card p-5">
             <fieldset>
-              <legend className="contents"><span className="text-lg font-semibold">Dă testul elevilor</span></legend>
+              <legend className="contents"><span className="font-semibold">Dă testul elevilor</span></legend>
               <div className="mt-3 grid gap-x-6 sm:grid-cols-2">
                 {available.map((student) => (
                   <label key={student.id} className="flex min-h-11 cursor-pointer items-center gap-3">
@@ -77,9 +77,9 @@ export default async function TestPage({ params }: { params: Promise<{ id: strin
       </section>
 
       <section className="mt-12">
-        <h2 className="mb-4 text-2xl font-medium">Întrebări</h2>
+        <h2 className="section-title">Întrebări</h2>
         {!canEdit && <p className="mb-4 text-muted">Un elev a început testul, așa că întrebările nu mai pot fi schimbate.</p>}
-        <ol className="card divide-y divide-line">
+        <ol className="card divide-y divide-line overflow-hidden">
           {test.questions.map((question, index) => (
             <li key={question.id} className="flex gap-3 px-5 py-4 text-lg">
               <span className="font-bold">{index + 1}.</span>

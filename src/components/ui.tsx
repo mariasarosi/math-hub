@@ -19,15 +19,15 @@ export function PageHeader({
   return (
     <header className="mb-8">
       {back && (
-        <Link href={back.href} className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-muted hover:text-brand-dark">
+        <Link href={back.href} className="mb-1 inline-flex min-h-11 items-center gap-1.5 font-medium text-muted hover:text-brand-dark">
           <ArrowLeft className="size-4" aria-hidden="true" />
           {back.label}
         </Link>
       )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl min-w-0">
-          <h1 className="text-3xl font-medium sm:text-4xl">{title}</h1>
-          {description && <p className="mt-2 text-lg text-muted">{description}</p>}
+          <h1 className="text-3xl font-medium sm:text-[2rem] sm:leading-tight">{title}</h1>
+          {description && <p className="mt-1.5 text-base text-muted">{description}</p>}
         </div>
         {children && <div className="flex flex-wrap gap-2">{children}</div>}
       </div>
@@ -52,7 +52,7 @@ export function Badge({ tone = "neutral", children }: { tone?: keyof typeof tone
 
 export function ProgressBar({ value, label }: { value: number; label: string }) {
   return (
-    <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-2 overflow-hidden rounded-full bg-brand-soft">
+    <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-1.5 overflow-hidden rounded-full bg-brand-soft">
       <div className="h-full rounded-full bg-brand" style={{ width: `${value}%` }} />
     </div>
   );
@@ -63,7 +63,7 @@ export function ProgressPie({ value, label }: { value: number; label: string }) 
   const angle = (Math.min(value, 99.99) / 100) * 2 * Math.PI;
   const end = `${(50 + 46 * Math.sin(angle)).toFixed(2)} ${(50 - 46 * Math.cos(angle)).toFixed(2)}`;
   return (
-    <svg viewBox="0 0 100 100" role="img" aria-label={`${label}: ${value}%`} className="size-32">
+    <svg viewBox="0 0 100 100" role="img" aria-label={`${label}: ${value}%`} className="size-24 shrink-0">
       <circle cx="50" cy="50" r="46" className="fill-cream" />
       {value > 0 && <path d={`M50 50V4A46 46 0 ${value > 50 ? 1 : 0} 1 ${end}Z`} className="fill-board" />}
       <circle cx="50" cy="50" r="46" className="fill-none stroke-board" strokeWidth="1.5" />
@@ -89,10 +89,25 @@ export function Shape({ index }: { index: number }) {
   );
 }
 
+/** A row of numbers inside one card. */
+export function Stats({ items }: { items: { label: string; value: string; detail: string }[] }) {
+  return (
+    <dl className={`card grid grid-cols-2 gap-px overflow-hidden bg-line ${items.length === 4 ? "lg:grid-cols-4" : "max-sm:grid-cols-1 sm:grid-cols-3"}`}>
+      {items.map(({ label, value, detail }) => (
+        <div key={label} className="bg-white px-5 py-4">
+          <dt className="font-medium">{label}</dt>
+          <dd className="mt-2 font-heading text-3xl leading-none font-medium tabular-nums">{value}</dd>
+          <dd className="mt-1.5 text-sm text-muted">{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** A grade, circled by hand like on paper. */
 export function Grade({ value, large = false }: { value: number; large?: boolean }) {
   return (
-    <span className={`relative inline-grid shrink-0 place-items-center font-bold text-board tabular-nums ${large ? "h-20 w-28 text-4xl" : "h-10 w-[4.5rem] text-lg"}`}>
+    <span className={`relative inline-grid shrink-0 place-items-center font-bold text-board tabular-nums ${large ? "h-20 w-28 text-4xl" : "h-9 w-16 text-base"}`}>
       <svg viewBox="0 0 112 80" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
         <path d="M70 6C38 1 7 14 5 39c-2 24 26 36 54 35 28-1 49-13 48-36C106 17 80 5 48 9" fill="none" className="stroke-rose" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
@@ -104,7 +119,7 @@ export function Grade({ value, large = false }: { value: number; large?: boolean
 
 export function Avatar({ name }: { name: string }) {
   return (
-    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand-dark">
+    <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-rose/35 text-[13px] font-bold text-brand-dark">
       {initials(name)}
     </span>
   );

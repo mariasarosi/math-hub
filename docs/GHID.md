@@ -11,14 +11,17 @@ Cât timp rulează, orice fișier salvat cu **Ctrl+S** se vede imediat în brows
 
 ## Ce schimbi din aplicație, fără cod
 
-Intră ca profesor. De acolo adaugi și modifici lecții, capitole, fișiere PDF, teste și note.
+Primul cont creat este al tău, de profesor. Oricine își face cont după tine este elev.
+
+Intră cu contul tău. De acolo adaugi și modifici lecții, capitole, fișiere PDF, teste și note.
 
 ## Ce schimbi din cod
 
 | Vreau să schimb | Deschid fișierul |
 | --- | --- |
 | Culorile din toată aplicația | `src/app/globals.css`, lista de sus |
-| Slide-urile primei pagini: titlu, culoare, ordine | `src/app/page.tsx`, lista `slides` |
+| Slide-urile primei pagini: titlu, text, culoare, ordine | `src/app/page.tsx`, lista `slides` |
+| Cardurile albe de pe slide-uri | `src/components/previews.tsx` |
 | Culorile figurilor care se mișcă | `src/components/figures.tsx` |
 | Forma și viteza figurilor | `src/lib/figures.ts` |
 | Meniul din stânga | `src/components/nav.tsx` |
@@ -28,7 +31,7 @@ Intră ca profesor. De acolo adaugi și modifici lecții, capitole, fișiere PDF
 | Pagina de progres | `src/components/progress-view.tsx` |
 | Cum se calculează nota | `src/lib/grading.ts` |
 | Mărimea maximă a fișierelor și examenele | `src/lib/constants.ts` |
-| Lecțiile și testele demo | `src/db/seed/` |
+| Lecțiile și testele cu care pornește aplicația | `src/db/seed/` |
 | Cum răspunde asistentul | `src/server/assistant.ts` |
 | Butoanele și imaginea din ora live | `src/components/live/room.tsx` |
 
@@ -48,7 +51,7 @@ Nu modifica `node_modules`, `.next` și `.data`. Se creează singure.
 
 Pe calculatorul tău, datele stau în folderul `.data`, care nu ajunge pe GitHub.
 
-Ca să revii la datele demo, oprește aplicația cu **Ctrl+C**, scrie `npm run db:reset`, apoi `npm run dev`. Se șterge tot ce ai adăugat local.
+Ca să o iei de la zero, oprește aplicația cu **Ctrl+C**, scrie `npm run db:reset`, apoi `npm run dev`. Se șterge tot ce ai adăugat local, inclusiv conturile. La prima intrare îți creezi din nou contul de profesor.
 
 ## Salvezi modificările pe GitHub
 
@@ -75,6 +78,6 @@ Dacă prima comandă arată o eroare, repar-o înainte să trimiți.
 
 1. Fă un proiect gratuit pe Supabase sau Neon și copiază adresa bazei de date (connection string).
 2. Pune site-ul pe Vercel și adaugă acolo `DATABASE_URL` cu adresa copiată.
-3. Pe calculator, pune aceeași adresă în fișierul `.env.local` și creează contul tău: `npm run create-teacher -- "Numele tău" email@exemplu.ro`.
+3. Deschide site-ul și creează-ți imediat contul. Primul cont este al profesorului, așa că fă asta înainte să trimiți linkul elevilor.
 
-Fișierul `.env.local` conține parole. Nu îl trimite nimănui și nu îl pune pe GitHub.
+Fișierul `.env.local`, dacă îl folosești, conține parole. Nu îl trimite nimănui și nu îl pune pe GitHub.

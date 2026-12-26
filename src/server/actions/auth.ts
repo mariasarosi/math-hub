@@ -1,12 +1,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { getDb, isDemoMode } from "@/db/client";
+import { getDb } from "@/db/client";
 import { users } from "@/db/schema";
 import { createSession, destroySession } from "@/lib/auth";
-import { DEMO_STUDENT_EMAIL, DEMO_TEACHER_EMAIL, LEVELS } from "@/lib/constants";
+import { LEVELS } from "@/lib/constants";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
 export type FormState = { error?: string };
@@ -30,34 +30,33 @@ const signUpSchema = z.object({
   name: z.string().trim().min(3, "Scrie numele și prenumele.").max(80, "Numele este prea lung."),
   email,
   password: z.string().min(8, "Parola trebuie să aibă cel puțin 8 caractere.").max(200, "Parola este prea lungă."),
-  goal: z.enum(LEVELS, "Alege examenul pentru care te pregătești."),
+  // The form asks for the exam only when the account is for a student.
+  goal: z.enum(LEVELS, "Alege examenul pentru care te pregătești.").optional(),
 });
 
-/** New accounts are always students. A teacher is created with `npm run create-teacher`. */
+/** The first account is the teacher's. After that, every new account is a student. */
 export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   const parsed = signUpSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
-  const { password, ...data } = parsed.data;
+  const { password, goal, ...data } = parsed.data;
+  const passwordHash = await hashPassword(password);
   const db = await getDb();
-  const [user] = await db
-    .insert(users)
-    .values({ ...data, passwordHash: await hashPassword(password) })
-    .onConflictDoNothing()
-    .returning({ id: users.id });
-  if (!user) return { error: "Există deja un cont cu acest email. Intră în cont." };
+  const result = await db.transaction(async (tx) => {
+    // The lock stops two people who sign up at the same moment from both becoming the teacher.
+    await tx.execute(sql`select pg_advisory_xact_lock(1)`);
+    const [teacher] = await tx.select({ id: users.id }).from(users).where(eq(users.role, "teacher")).limit(1);
+    if (teacher && !goal) return { error: "Alege examenul pentru care te pregătești." };
+    const [user] = await tx
+      .insert(users)
+      .values(teacher ? { ...data, passwordHash, goal } : { ...data, passwordHash, role: "teacher" })
+      .onConflictDoNothing()
+      .returning({ id: users.id });
+    return user ?? { error: "Există deja un cont cu acest email. Intră în cont." };
+  });
+  if ("error" in result) return result;
 
-  await createSession(user.id);
-  redirect("/panou");
-}
-
-export async function signInDemo(role: "teacher" | "student") {
-  if (!isDemoMode) redirect("/login");
-  const db = await getDb();
-  const demoEmail = role === "teacher" ? DEMO_TEACHER_EMAIL : DEMO_STUDENT_EMAIL;
-  const [user] = await db.select({ id: users.id }).from(users).where(eq(users.email, demoEmail));
-  if (!user) redirect("/login");
-  await createSession(user.id);
+  await createSession(result.id);
   redirect("/panou");
 }
 

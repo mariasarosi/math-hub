@@ -10,6 +10,3 @@ export const FILE_TYPES: Record<string, string> = {
   "image/jpeg": "JPG",
   "image/webp": "WEBP",
 };
-
-export const DEMO_TEACHER_EMAIL = "profesor@demo.mathhub.ro";
-export const DEMO_STUDENT_EMAIL = "elev@demo.mathhub.ro";

@@ -141,7 +141,7 @@ export function LiveRoom({ classId, title, user, iceServers }: Props) {
       <section className="card max-w-xl p-6 sm:p-8">
         <p className="flex items-center gap-2 font-semibold text-pen"><span className="size-2.5 rounded-full bg-pen" /> În direct</p>
         <h2 className="mt-2 text-2xl font-medium">{title}</h2>
-        <p className="mt-2 text-lg text-muted">Browserul îți cere voie să folosească microfonul și camera. Le poți opri oricând.</p>
+        <p className="mt-2 text-muted">Browserul îți cere voie să folosească microfonul și camera. Le poți opri oricând.</p>
         <div className="mt-6 flex flex-wrap gap-2">
           <button type="button" onClick={join} disabled={joining} className="btn btn-primary">
             {joining && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />} Intră în oră

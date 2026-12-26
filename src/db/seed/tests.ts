@@ -7,7 +7,6 @@ type SeedQuestion = {
 } & ({ kind: "choice"; options: string[]; correctOption: number } | { kind: "open" });
 
 type SeedTest = {
-  key: string;
   title: string;
   description: string;
   durationMinutes: number;
@@ -16,7 +15,6 @@ type SeedTest = {
 
 export const seedTests: SeedTest[] = [
   {
-    key: "gradul1",
     title: "Funcția de gradul I",
     description: "Pantă, monotonie și intersecții cu axele.",
     durationMinutes: 20,
@@ -46,7 +44,6 @@ export const seedTests: SeedTest[] = [
     ],
   },
   {
-    key: "gradul2",
     title: "Funcția de gradul al II-lea",
     description: "Discriminant, vârful parabolei și relațiile lui Viète.",
     durationMinutes: 30,
@@ -76,7 +73,6 @@ export const seedTests: SeedTest[] = [
     ],
   },
   {
-    key: "derivate",
     title: "Derivate: primele calcule",
     description: "Reguli de derivare și ecuația tangentei.",
     durationMinutes: 25,
@@ -98,7 +94,6 @@ export const seedTests: SeedTest[] = [
     ],
   },
   {
-    key: "algebra",
     title: "Radicali și calcul prescurtat",
     description: "Recapitulare pentru Subiectul I de la Evaluarea Națională.",
     durationMinutes: 25,

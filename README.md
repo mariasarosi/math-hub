@@ -20,12 +20,14 @@ An online tutoring platform for students preparing for the Romanian national mat
 | Timed test | Lesson |
 | --- | --- |
 | ![A test with a countdown](docs/screenshots/test.png) | ![A lesson with formulas](docs/screenshots/lesson.png) |
+| **Teacher home** | **Student home** |
+| ![Papers to grade and student progress](docs/screenshots/teacher-home.png) | ![The next lesson and the tests to take](docs/screenshots/student-home.png) |
 | **Student progress** | **Study assistant** |
 | ![Progress and grades of a student](docs/screenshots/student-progress.png) | ![An answer with a link to the lesson](docs/screenshots/assistant.png) |
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22 or newer. There is nothing else to set up: the app creates a local database with sample data.
+You need [Node.js](https://nodejs.org) 22 or newer. There is nothing else to set up: the app creates a local database with starter lessons and tests.
 
 ```bash
 git clone https://github.com/mariasarosi/math-hub.git
@@ -34,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and choose **Intră ca elev** (student) or **Intră ca profesor** (teacher). To try a live class, use a normal window for one and a private window for the other.
+Open http://localhost:3000 and create an account. **The first account is the teacher.** Every account after it is a student. To see both sides, or to try a live class, keep the teacher in a normal window and sign up as a student in a private window.
 
 ## Tech stack
 
@@ -54,13 +56,13 @@ src/
   app/          pages (one folder per URL) and API routes
   components/   what appears on the pages
   server/       database reads; server/actions/ holds every change
-  db/           tables, connection, sample data
+  db/           tables, connection, starter lessons and tests
   lib/          login, grading, search and other small functions
 drizzle/        database migrations, applied at startup
 tests/          unit tests for grading and search
 ```
 
-- **Access control is on the server.** Every page and action checks the user's role, not just the menu. Sign-up always creates a student.
+- **Access control is on the server.** Every page and action checks the user's role, not just the menu. Only the first account becomes a teacher, and every later sign-up creates a student.
 - **Passwords** are hashed with scrypt. The database stores only a hash of each session token.
 - **The test clock belongs to the server.** Changing the computer's clock or closing the page does not give extra time.
 - **Live classes** use a mesh: each browser connects to all the others, and the server only passes the connection messages.
@@ -73,11 +75,10 @@ All variables are optional. Copy `.env.example` to `.env.local` to set them.
 | Variable | Purpose |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string, for example from Supabase or Neon |
-| `DEMO_MODE` | `true` or `false`: sample data and one-click accounts. On by default only without `DATABASE_URL` |
 | `ANTHROPIC_API_KEY`, `AI_MODEL` | Both turn on written explanations in the assistant. Calls are billed by the API provider |
 | `TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL` | Relay server for live classes on restrictive networks |
 
-For a real deployment, set `DATABASE_URL`, then create the teacher account:
+For a real deployment, set `DATABASE_URL` and create the teacher account as soon as the site is online, before sharing the link. You can also do it from the terminal, which works for a second teacher too:
 
 ```bash
 npm run create-teacher -- "Full Name" email@example.com
@@ -91,7 +92,7 @@ npm run create-teacher -- "Full Name" email@example.com
 | `npm run build`, `npm start` | Builds and starts the production version |
 | `npm test`, `npm run lint`, `npm run typecheck` | Checks the code |
 | `npm run db:generate` | Creates a migration after a change in `src/db/schema.ts` |
-| `npm run db:reset` | Deletes the local database and starts again with the sample data |
+| `npm run db:reset` | Deletes the local database and starts again with the starter lessons and no accounts |
 
 ## Known limits
 

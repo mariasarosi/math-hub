@@ -1,6 +1,6 @@
 import type { Level } from "../../lib/constants";
 
-type SeedLesson = { key: string; title: string; summary: string; minutes: number; content: string };
+type SeedLesson = { title: string; summary: string; minutes: number; content: string };
 type SeedChapter = { title: string; description: string; level: Level; lessons: SeedLesson[] };
 
 // String.raw keeps the backslashes that LaTeX needs.
@@ -13,7 +13,6 @@ export const seedChapters: SeedChapter[] = [
     level: "Evaluarea Națională",
     lessons: [
       {
-        key: "radicali",
         title: "Radicali: scoaterea și introducerea factorilor",
         summary: "Cum simplifici un radical și cum raționalizezi numitorul unei fracții.",
         minutes: 20,
@@ -53,7 +52,6 @@ Calculează $\sqrt{50} - \sqrt{18} + \sqrt{8}$.
 `,
       },
       {
-        key: "formule",
         title: "Formule de calcul prescurtat",
         summary: "Pătratul sumei, pătratul diferenței și diferența de pătrate.",
         minutes: 25,
@@ -92,7 +90,6 @@ Formezi un pătrat perfect: $x^2 - 6x + 10 = (x-3)^2 + 1$. Un pătrat este cel p
     level: "Evaluarea Națională",
     lessons: [
       {
-        key: "pitagora",
         title: "Teorema lui Pitagora",
         summary: "Legătura dintre catete și ipotenuză, și cum recunoști un triunghi dreptunghic.",
         minutes: 20,
@@ -123,7 +120,6 @@ La fel, înălțimea triunghiului echilateral de latură $\ell$ este $h = \dfrac
 `,
       },
       {
-        key: "trigonometrie",
         title: "Sinus, cosinus, tangentă",
         summary: "Rapoartele constante dintr-un triunghi dreptunghic și valorile pentru 30°, 45° și 60°.",
         minutes: 25,
@@ -157,7 +153,6 @@ $$h = 6 \cdot \operatorname{tg} 60^\circ = 6\sqrt3 \approx 10{,}4 \text{ m}$$
     level: "Evaluarea Națională",
     lessons: [
       {
-        key: "prisma",
         title: "Prisma dreaptă, cubul și paralelipipedul",
         summary: "Arie laterală, arie totală, volum și diagonala paralelipipedului.",
         minutes: 30,
@@ -182,7 +177,6 @@ Un acvariu are baza dreptunghi, cu dimensiunile $50$ cm și $30$ cm, și înăl�
 `,
       },
       {
-        key: "piramida",
         title: "Piramida regulată",
         summary: "Apotema piramidei, aria și volumul piramidei regulate.",
         minutes: 30,
@@ -217,7 +211,6 @@ O piramidă patrulateră regulată are latura bazei de $6$ cm și înălțimea d
     level: "Bacalaureat",
     lessons: [
       {
-        key: "gradul1",
         title: "Funcția de gradul I",
         summary: "Panta, intersecțiile cu axele și monotonia.",
         minutes: 20,
@@ -248,7 +241,6 @@ Din $f(1) = 5$ rezultă $2 + b = 5$, deci $b = 3$ și $f(x) = 2x + 3$.
 `,
       },
       {
-        key: "gradul2",
         title: "Funcția de gradul al II-lea",
         summary: "Discriminantul, vârful parabolei, semnul funcției și relațiile lui Viète.",
         minutes: 35,
@@ -296,7 +288,6 @@ Află valoarea minimă a funcției $f(x) = x^2 - 4x + 7$.
     level: "Bacalaureat",
     lessons: [
       {
-        key: "limite",
         title: "Limite de funcții",
         summary: "Limite la infinit, cazuri de nedeterminare și asimptote orizontale.",
         minutes: 35,
@@ -326,7 +317,6 @@ Pentru $f(x) = \dfrac{2x+1}{x+3}$, limita la $+\infty$ este $2$, deci dreapta $y
 `,
       },
       {
-        key: "derivate",
         title: "Derivate: tabel și reguli de calcul",
         summary: "Derivatele funcțiilor uzuale, derivata produsului și a câtului.",
         minutes: 40,
@@ -362,7 +352,6 @@ Atunci $f'(0) = 1$ și $f(0) = 0$, deci tangenta în origine este $y = x$.
 `,
       },
       {
-        key: "variatie",
         title: "Studiul variației cu ajutorul derivatei",
         summary: "Intervale de monotonie, puncte de extrem și demonstrarea inegalităților.",
         minutes: 40,

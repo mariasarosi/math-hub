@@ -8,10 +8,11 @@
   --font-sans: var(--font-hanken);
   --font-heading: var(--font-jost);
 
-  --color-board: #6b3037; /* burgundy: menu, dark slides */
+  --color-board: #6b3037; /* burgundy: dark panels and slides */
   --color-rose: #d4a59a;
   --color-cream: #f3e8c8;
   --color-paper: #fbf9f6; /* off-white: page background */
+  --color-side: #f5eee6; /* menu */
 
   --color-board-light: #7f4249;
   --color-chalk: #f6ecdf; /* text on burgundy */
@@ -26,6 +27,9 @@
   --color-brand-dark: #4f2027;
   --color-brand-soft: #f7eae5;
 
+  --shadow-card: 0 1px 2px rgb(52 24 28 / 0.05), 0 4px 16px -8px rgb(52 24 28 / 0.08);
+  --shadow-float: 0 24px 60px -20px rgb(52 24 28 / 0.35);
+
   --color-pen: #b3261e; /* red: corrections, errors, "live" */
   --color-pen-dark: #8f1d17;
   --color-pen-soft: #fcebe7;
@@ -34,7 +38,6 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 5rem; }
   body { background: var(--color-paper); color: var(--color-ink); }
   h1, h2, h3 { font-family: var(--font-heading); text-wrap: balance; }
   button:not(:disabled), summary, [role="button"] { cursor: pointer; }
@@ -48,16 +51,21 @@
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.625rem] px-4.5 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-55;
   }
   .btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
   .btn-secondary { @apply border border-line bg-white text-ink hover:border-brand hover:text-brand-dark; }
   .btn-danger { @apply bg-pen text-white hover:bg-pen-dark; }
   .btn-quiet { @apply px-3 text-muted hover:bg-brand-soft hover:text-brand-dark; }
 
-  .card { @apply rounded-3xl border border-line bg-white; }
+  .btn-light { @apply bg-cream text-board hover:bg-white; }
+
+  .card { @apply rounded-2xl border border-line bg-white shadow-card; }
+  /* A row that can be clicked, inside a card. */
+  .row { @apply flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-paper; }
+  .section-title { @apply mb-3 font-sans text-[17px] font-semibold; }
   .input {
-    @apply w-full rounded-xl border border-field bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
+    @apply w-full rounded-[0.625rem] border border-field bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
   }
 
   /* The landing page: each section fills the screen and scrolling stops at the next one. */
@@ -70,7 +78,7 @@
   /* Lesson text written in Markdown (see components/markdown.tsx). */
   .prose { @apply text-[17px] leading-relaxed; }
   .prose > * + * { @apply mt-4; }
-  .prose h2 { @apply mt-10 text-2xl font-medium; }
+  .prose h2 { @apply mt-10 scroll-mt-6 text-2xl font-medium; }
   .prose h2:first-child { @apply mt-0; }
   .prose h3 { @apply mt-7 text-lg font-medium; }
   .prose ul { @apply list-disc space-y-1.5 pl-6; }

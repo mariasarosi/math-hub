@@ -18,7 +18,7 @@ export function SignInForm() {
   );
 }
 
-export function SignUpForm() {
+export function SignUpForm({ forStudent }: { forStudent: boolean }) {
   const { error, pending, onSubmit } = useFormAction(signUp);
   return (
     <form onSubmit={onSubmit} className="space-y-4">
@@ -27,11 +27,13 @@ export function SignUpForm() {
       <Field label="Parolă" hint="Cel puțin 8 caractere.">
         <input name="password" type="password" autoComplete="new-password" required minLength={8} className="input" />
       </Field>
-      <Field label="Mă pregătesc pentru">
-        <select name="goal" className="input">
-          {LEVELS.map((level) => <option key={level}>{level}</option>)}
-        </select>
-      </Field>
+      {forStudent && (
+        <Field label="Mă pregătesc pentru">
+          <select name="goal" className="input">
+            {LEVELS.map((level) => <option key={level}>{level}</option>)}
+          </select>
+        </Field>
+      )}
       <FormError message={error} />
       <SubmitButton pending={pending} className="btn-primary w-full">Creează contul</SubmitButton>
     </form>

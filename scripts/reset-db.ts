@@ -1,4 +1,4 @@
-// Deletes the local database. The app recreates it, with demo data, at the next start.
+// Deletes the local database. The app recreates it, with the starter lessons and no accounts, at the next start.
 import { rmSync } from "node:fs";
 import { LOCAL_DB_DIR } from "../src/db/client";
 

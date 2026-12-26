@@ -7,13 +7,13 @@ import { Badge, Grade } from "./ui";
 /** The tests of one student. */
 export function AttemptList({ attempts, hrefFor }: { attempts: Attempt[]; hrefFor: (attempt: Attempt) => string | null }) {
   return (
-    <ul className="card divide-y divide-line">
+    <ul className="card divide-y divide-line overflow-hidden">
       {attempts.map((attempt) => {
         const href = hrefFor(attempt);
         const content = (
           <>
             <div className="min-w-0 flex-1">
-              <p className="text-lg font-semibold">{attempt.title}</p>
+              <p className="font-semibold">{attempt.title}</p>
               <p className="text-muted">
                 {attempt.submittedAt
                   ? `Predat pe ${formatDate(attempt.submittedAt)}`
