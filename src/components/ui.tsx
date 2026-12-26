@@ -1,0 +1,137 @@
+import Link from "next/link";
+import { ArrowLeft, type LucideIcon } from "lucide-react";
+import { formatGrade, initials } from "@/lib/format";
+
+/** Small building blocks shared by all pages. */
+
+export function PageHeader({
+  title,
+  description,
+  back,
+  children,
+}: {
+  title: string;
+  description?: React.ReactNode;
+  back?: { href: string; label: string };
+  /** Buttons shown on the right. */
+  children?: React.ReactNode;
+}) {
+  return (
+    <header className="mb-8">
+      {back && (
+        <Link href={back.href} className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-muted hover:text-brand-dark">
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {back.label}
+        </Link>
+      )}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-2xl min-w-0">
+          <h1 className="text-3xl font-medium sm:text-4xl">{title}</h1>
+          {description && <p className="mt-2 text-lg text-muted">{description}</p>}
+        </div>
+        {children && <div className="flex flex-wrap gap-2">{children}</div>}
+      </div>
+    </header>
+  );
+}
+
+const tones = {
+  neutral: "bg-paper text-muted ring-line",
+  brand: "bg-brand-soft text-brand-dark ring-brand/20",
+  amber: "bg-amber-soft text-amber ring-amber/20",
+  pen: "bg-pen-soft text-pen ring-pen/20",
+};
+
+export function Badge({ tone = "neutral", children }: { tone?: keyof typeof tones; children: React.ReactNode }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-0.5 text-sm font-medium whitespace-nowrap ring-1 ring-inset ${tones[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+export function ProgressBar({ value, label }: { value: number; label: string }) {
+  return (
+    <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-2 overflow-hidden rounded-full bg-brand-soft">
+      <div className="h-full rounded-full bg-brand" style={{ width: `${value}%` }} />
+    </div>
+  );
+}
+
+/** The part already done, as a slice of a circle. */
+export function ProgressPie({ value, label }: { value: number; label: string }) {
+  const angle = (Math.min(value, 99.99) / 100) * 2 * Math.PI;
+  const end = `${(50 + 46 * Math.sin(angle)).toFixed(2)} ${(50 - 46 * Math.cos(angle)).toFixed(2)}`;
+  return (
+    <svg viewBox="0 0 100 100" role="img" aria-label={`${label}: ${value}%`} className="size-32">
+      <circle cx="50" cy="50" r="46" className="fill-cream" />
+      {value > 0 && <path d={`M50 50V4A46 46 0 ${value > 50 ? 1 : 0} 1 ${end}Z`} className="fill-board" />}
+      <circle cx="50" cy="50" r="46" className="fill-none stroke-board" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+const shapes = [
+  <circle key="circle" cx="20" cy="20" r="17" />,
+  <path key="triangle" d="M20 4 37 35H3Z" />,
+  <path key="square" d="M5 5h30v30H5Z" />,
+  <path key="semicircle" d="M3 29a17 17 0 0 1 34 0Z" />,
+  <path key="hexagon" d="M20 2 35.6 11v18L20 38 4.4 29V11Z" />,
+];
+const shapeColors = ["fill-rose", "fill-cream", "fill-board"];
+
+/** A small geometric figure that marks a chapter. */
+export function Shape({ index }: { index: number }) {
+  return (
+    <svg viewBox="0 0 40 40" aria-hidden="true" className={`size-10 shrink-0 stroke-board ${shapeColors[index % shapeColors.length]}`} strokeWidth="1.5" strokeLinejoin="round">
+      {shapes[index % shapes.length]}
+    </svg>
+  );
+}
+
+/** A grade, circled by hand like on paper. */
+export function Grade({ value, large = false }: { value: number; large?: boolean }) {
+  return (
+    <span className={`relative inline-grid shrink-0 place-items-center font-bold text-board tabular-nums ${large ? "h-20 w-28 text-4xl" : "h-10 w-[4.5rem] text-lg"}`}>
+      <svg viewBox="0 0 112 80" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
+        <path d="M70 6C38 1 7 14 5 39c-2 24 26 36 54 35 28-1 49-13 48-36C106 17 80 5 48 9" fill="none" className="stroke-rose" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <span className="sr-only">Nota </span>
+      {formatGrade(value)}
+    </span>
+  );
+}
+
+export function Avatar({ name }: { name: string }) {
+  return (
+    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand-dark">
+      {initials(name)}
+    </span>
+  );
+}
+
+export function EmptyState({ icon: Icon, title, text, children }: { icon: LucideIcon; title: string; text: string; children?: React.ReactNode }) {
+  return (
+    <div className="card flex flex-col items-center px-6 py-14 text-center">
+      <Icon className="size-8 text-brand" strokeWidth={1.75} aria-hidden="true" />
+      <h2 className="mt-4 text-xl font-medium">{title}</h2>
+      <p className="mt-1.5 max-w-md text-muted">{text}</p>
+      {children && <div className="mt-6">{children}</div>}
+    </div>
+  );
+}
+
+export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-[15px] font-semibold">{label}</span>
+      {children}
+      {hint && <span className="mt-1.5 block text-sm text-muted">{hint}</span>}
+    </label>
+  );
+}
+
+export function FormError({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p role="alert" className="rounded-lg bg-pen-soft px-4 py-3 text-[15px] font-medium text-pen">{message}</p>;
+}

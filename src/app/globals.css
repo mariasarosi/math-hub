@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Change a color here and it changes in the whole app.
+ * The palette has four colors: burgundy, rose, cream and off-white. The rest are shades of them.
+ */
+@theme inline {
+  --font-sans: var(--font-hanken);
+  --font-heading: var(--font-jost);
+
+  --color-board: #6b3037; /* burgundy: menu, dark slides */
+  --color-rose: #d4a59a;
+  --color-cream: #f3e8c8;
+  --color-paper: #fbf9f6; /* off-white: page background */
+
+  --color-board-light: #7f4249;
+  --color-chalk: #f6ecdf; /* text on burgundy */
+  --color-chalk-dim: #e0bbb1;
+
+  --color-ink: #34181c; /* main text */
+  --color-muted: #75595a; /* secondary text */
+  --color-line: #eadfd6; /* borders */
+  --color-field: #bfa39c; /* borders of inputs */
+
+  --color-brand: #6b3037; /* buttons, links, progress */
+  --color-brand-dark: #4f2027;
+  --color-brand-soft: #f7eae5;
+
+  --color-pen: #b3261e; /* red: corrections, errors, "live" */
+  --color-pen-dark: #8f1d17;
+  --color-pen-soft: #fcebe7;
+  --color-amber: #76480f; /* waiting for someone */
+  --color-amber-soft: #f3e8c8;
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { background: var(--color-paper); color: var(--color-ink); }
+  h1, h2, h3 { font-family: var(--font-heading); text-wrap: balance; }
+  button:not(:disabled), summary, [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .on-board :focus-visible { outline-color: white; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-secondary { @apply border border-line bg-white text-ink hover:border-brand hover:text-brand-dark; }
+  .btn-danger { @apply bg-pen text-white hover:bg-pen-dark; }
+  .btn-quiet { @apply px-3 text-muted hover:bg-brand-soft hover:text-brand-dark; }
+
+  .card { @apply rounded-3xl border border-line bg-white; }
+  .input {
+    @apply w-full rounded-xl border border-field bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
+  }
+
+  /* The landing page: each section fills the screen and scrolling stops at the next one. */
+  .slide { @apply min-h-dvh; }
+  @media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+    html:has(.slides) { scroll-snap-type: y mandatory; scroll-padding-top: 0; scroll-behavior: smooth; }
+    .slide { scroll-snap-align: start; }
+  }
+
+  /* Lesson text written in Markdown (see components/markdown.tsx). */
+  .prose { @apply text-[17px] leading-relaxed; }
+  .prose > * + * { @apply mt-4; }
+  .prose h2 { @apply mt-10 text-2xl font-medium; }
+  .prose h2:first-child { @apply mt-0; }
+  .prose h3 { @apply mt-7 text-lg font-medium; }
+  .prose ul { @apply list-disc space-y-1.5 pl-6; }
+  .prose ol { @apply list-decimal space-y-1.5 pl-6; }
+  .prose a { @apply font-medium text-brand underline underline-offset-2; }
+  .prose blockquote { @apply rounded-xl bg-pen-soft px-4 py-3; }
+  .prose code { @apply rounded bg-paper px-1.5 py-0.5 text-[0.9em]; }
+  .prose table { @apply w-full border-collapse text-left; }
+  .prose th { @apply border-b-2 border-ink/70 px-3 py-2 font-semibold; }
+  .prose td { @apply border-b border-line px-3 py-2.5; }
+  .prose-sm { @apply text-base leading-normal; }
+  .prose-sm > * + * { @apply mt-2.5; }
+  .prose-sm h2, .prose-sm h3 { @apply mt-5 text-lg; }
+  .katex-display { @apply overflow-x-auto overflow-y-hidden py-1; }
+}
