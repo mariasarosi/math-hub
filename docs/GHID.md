@@ -76,10 +76,13 @@ Dacă prima comandă arată o eroare, repar-o înainte să trimiți.
 | Pagina are eroare după o modificare | Apasă **Ctrl+Z** în fișier până merge din nou, apoi salvează |
 | Datele locale sunt stricate | `npm run db:reset` |
 
-## Când vrei elevi adevărați
+## Cum pui aplicația pe internet
 
-1. Fă un proiect gratuit pe Supabase sau Neon și copiază adresa bazei de date (connection string).
-2. Pune site-ul pe Vercel și adaugă acolo `DATABASE_URL` cu adresa copiată.
-3. Deschide site-ul și creează-ți imediat contul. Primul cont este al profesorului, așa că fă asta înainte să trimiți linkul elevilor.
+1. Intră pe [neon.com](https://neon.com) cu contul de GitHub și fă un proiect gratuit. Alege regiunea Frankfurt. Apasă **Connect** și copiază adresa care începe cu `postgresql://`.
+2. Intră pe [vercel.com/new](https://vercel.com/new) cu contul de GitHub și alege `math-hub`.
+3. La **Environment Variables** scrie `DATABASE_URL`, iar la valoare lipește adresa copiată. Apasă **Deploy**.
+4. Deschide site-ul și creează-ți imediat contul. Primul cont este al profesorului, așa că fă asta înainte să trimiți linkul cuiva.
+
+După aceea, site-ul se actualizează singur la fiecare `git push`. Adresa bazei de date este ca o parolă: nu o trimite nimănui.
 
 Fișierul `.env.local`, dacă îl folosești, conține parole. Nu îl trimite nimănui și nu îl pune pe GitHub.
