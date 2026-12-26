@@ -8,10 +8,11 @@
   --font-sans: var(--font-hanken);
   --font-heading: var(--font-jost);
 
-  --color-board: #6b3037; /* burgundy: menu, dark slides */
+  --color-board: #6b3037; /* burgundy: dark panels and slides */
   --color-rose: #d4a59a;
   --color-cream: #f3e8c8;
   --color-paper: #fbf9f6; /* off-white: page background */
+  --color-side: #f5eee6; /* menu */
 
   --color-board-light: #7f4249;
   --color-chalk: #f6ecdf; /* text on burgundy */
@@ -26,6 +27,12 @@
   --color-brand-dark: #4f2027;
   --color-brand-soft: #f7eae5;
 
+  /* The first shadow is a thin see-through edge. It looks softer than a border. */
+  --shadow-card: 0 0 0 1px rgb(52 24 28 / 0.07), 0 1px 2px rgb(52 24 28 / 0.05), 0 6px 20px -10px rgb(52 24 28 / 0.12);
+  --shadow-float: 0 24px 60px -20px rgb(52 24 28 / 0.35);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* starts fast, ends softly */
+
   --color-pen: #b3261e; /* red: corrections, errors, "live" */
   --color-pen-dark: #8f1d17;
   --color-pen-soft: #fcebe7;
@@ -34,9 +41,9 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 5rem; }
   body { background: var(--color-paper); color: var(--color-ink); }
   h1, h2, h3 { font-family: var(--font-heading); text-wrap: balance; }
+  h1, h2 { letter-spacing: -0.015em; }
   button:not(:disabled), summary, [role="button"] { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
   .on-board :focus-visible { outline-color: white; }
@@ -48,16 +55,23 @@
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.625rem] px-4.5 text-[15px] font-semibold whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-55;
   }
+  .btn, .press { transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+  .btn:active:not(:disabled), .press:active { transform: scale(0.97); }
   .btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
   .btn-secondary { @apply border border-line bg-white text-ink hover:border-brand hover:text-brand-dark; }
   .btn-danger { @apply bg-pen text-white hover:bg-pen-dark; }
   .btn-quiet { @apply px-3 text-muted hover:bg-brand-soft hover:text-brand-dark; }
 
-  .card { @apply rounded-3xl border border-line bg-white; }
+  .btn-light { @apply bg-cream text-board hover:bg-white; }
+
+  .card { @apply rounded-2xl bg-white shadow-card; }
+  /* A row that can be clicked, inside a card. */
+  .row { @apply flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-paper; }
+  .section-title { @apply mb-3 font-sans text-[17px] font-semibold; }
   .input {
-    @apply w-full rounded-xl border border-field bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
+    @apply w-full rounded-[0.625rem] border border-field bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
   }
 
   /* The landing page: each section fills the screen and scrolling stops at the next one. */
@@ -67,10 +81,25 @@
     .slide { scroll-snap-align: start; }
   }
 
+  /* Entrances on the landing page. They run once. */
+  .rise { animation: rise 700ms var(--ease-out) backwards; }
+  .slides[data-ready] .slide:not([data-seen]) .preview { opacity: 0; transform: translateY(24px); }
+  .preview { transition: opacity 600ms var(--ease-out) 120ms, transform 600ms var(--ease-out) 120ms; }
+
+  /* Confirmation windows grow in gently and leave faster than they came. */
+  dialog { opacity: 0; transform: scale(0.97); transition: opacity 150ms, transform 150ms, overlay 150ms allow-discrete, display 150ms allow-discrete; transition-timing-function: var(--ease-out); }
+  dialog::backdrop { opacity: 0; transition: opacity 150ms; }
+  dialog[open] { opacity: 1; transform: none; transition-duration: 220ms; }
+  dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog[open] { opacity: 0; transform: scale(0.97); }
+    dialog[open]::backdrop { opacity: 0; }
+  }
+
   /* Lesson text written in Markdown (see components/markdown.tsx). */
   .prose { @apply text-[17px] leading-relaxed; }
   .prose > * + * { @apply mt-4; }
-  .prose h2 { @apply mt-10 text-2xl font-medium; }
+  .prose h2 { @apply mt-10 scroll-mt-6 text-2xl font-medium; }
   .prose h2:first-child { @apply mt-0; }
   .prose h3 { @apply mt-7 text-lg font-medium; }
   .prose ul { @apply list-disc space-y-1.5 pl-6; }
@@ -85,4 +114,8 @@
   .prose-sm > * + * { @apply mt-2.5; }
   .prose-sm h2, .prose-sm h3 { @apply mt-5 text-lg; }
   .katex-display { @apply overflow-x-auto overflow-y-hidden py-1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
 }

@@ -8,9 +8,15 @@ export function SlideDots({ slides }: { slides: { id: string; title: string; dar
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && setCurrent(entry.target.id)),
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          (entry.target as HTMLElement).dataset.seen = ""; // starts the entrance of the slide (globals.css)
+          setCurrent(entry.target.id);
+        }),
       { rootMargin: "-50% 0px -50% 0px" }, // the slide that crosses the middle of the screen
     );
+    document.querySelector<HTMLElement>(".slides")!.dataset.ready = "";
     slides.forEach(({ id }) => observer.observe(document.getElementById(id)!));
     return () => observer.disconnect();
   }, [slides]);
@@ -20,7 +26,7 @@ export function SlideDots({ slides }: { slides: { id: string; title: string; dar
     <nav aria-label="Slide-uri" className={`fixed bottom-8 left-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] z-20 hidden lg:flex ${dark ? "text-cream" : "text-board"}`}>
       {slides.map(({ id, title }) => (
         <a key={id} href={`#${id}`} aria-label={title} title={title} aria-current={id === current ? "true" : undefined} className="group grid h-8 w-8 place-items-center">
-          <span className={`h-2.5 rounded-full border-[1.5px] border-current transition-all ${id === current ? "w-6 bg-current" : "w-2.5 group-hover:bg-current/40"}`} />
+          <span className={`h-2.5 rounded-full border-[1.5px] border-current transition-[width,background-color] duration-200 ${id === current ? "w-6 bg-current" : "w-2.5 group-hover:bg-current/40"}`} />
         </a>
       ))}
     </nav>

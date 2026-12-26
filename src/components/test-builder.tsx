@@ -125,7 +125,7 @@ export function TestBuilder({ test }: { test?: Test }) {
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="btn btn-secondary" onClick={() => setQuestions((old) => [...old, emptyQuestion("choice")])}><Plus className="size-4" aria-hidden="true" /> Grilă</button>
         <button type="button" className="btn btn-secondary" onClick={() => setQuestions((old) => [...old, emptyQuestion("open")])}><Plus className="size-4" aria-hidden="true" /> Răspuns scris</button>
-        <p className="ml-auto text-lg font-semibold tabular-nums">Total: {String(total).replace(".", ",")} puncte</p>
+        <p className="ml-auto font-semibold tabular-nums">Total: {String(total).replace(".", ",")} puncte</p>
       </div>
 
       <FormError message={error} />

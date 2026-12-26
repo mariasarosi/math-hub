@@ -33,7 +33,7 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
             key={l}
             href={`/panou/resurse?examen=${encodeURIComponent(l)}`}
             aria-current={l === level ? "page" : undefined}
-            className={`-mb-px flex min-h-11 items-center border-b-2 text-lg font-semibold ${l === level ? "border-brand text-brand-dark" : "border-transparent text-muted hover:text-ink"}`}
+            className={`-mb-px flex min-h-11 items-center border-b-2 font-semibold ${l === level ? "border-brand text-brand-dark" : "border-transparent text-muted hover:text-ink"}`}
           >
             {l}
           </Link>
@@ -46,12 +46,12 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
         </EmptyState>
       )}
 
-      <div className="space-y-12">
+      <div className="space-y-10">
         {chapters.map((chapter, index) => (
-          <section key={chapter.id} className="grid gap-x-10 gap-y-4 md:grid-cols-[15rem_1fr]">
+          <section key={chapter.id} className="grid gap-x-10 gap-y-4 md:grid-cols-[16rem_1fr]">
             <div>
               <div className="mb-3"><Shape index={index} /></div>
-              <h2 className="text-2xl font-medium">{chapter.title}</h2>
+              <h2 className="text-xl font-medium">{chapter.title}</h2>
               <p className="mt-1.5 text-muted">{chapter.description}</p>
               {isTeacher ? (
                 <Link href={`/panou/resurse/capitol?id=${chapter.id}`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:underline">
@@ -64,15 +64,15 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
             {chapter.lessons.length === 0 ? (
               <p className="text-muted">Capitolul nu are încă lecții.</p>
             ) : (
-              <ol className="card divide-y divide-line self-start">
+              <ol className="card divide-y divide-line overflow-hidden self-start">
                 {chapter.lessons.map((lesson, i) => (
                   <li key={lesson.id}>
-                    <Link href={`/panou/resurse/${lesson.id}`} className="flex gap-4 rounded-xl px-5 py-4 transition-colors hover:bg-brand-soft/50">
+                    <Link href={`/panou/resurse/${lesson.id}`} className="flex gap-4 px-5 py-3.5 transition-colors hover:bg-paper">
                       <span className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold ${lesson.done ? "bg-brand text-white" : "bg-paper text-muted ring-1 ring-line"}`}>
                         {lesson.done ? <Check className="size-4" strokeWidth={3} aria-label="Parcursă" /> : i + 1}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-semibold">{lesson.title}</span>
+                        <span className="block font-semibold">{lesson.title}</span>
                         <span className="block text-muted">{lesson.summary}</span>
                       </span>
                       <span className="flex shrink-0 flex-col items-end gap-1 text-muted">

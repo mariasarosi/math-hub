@@ -1,12 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight, CircleCheck, Users } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, CircleCheck, Video } from "lucide-react";
 import { AttemptList } from "@/components/attempt-list";
-import { Avatar, EmptyState, Grade, PageHeader, ProgressBar, ProgressPie } from "@/components/ui";
+import { Sphere } from "@/components/figures";
+import { InviteButton } from "@/components/invite-button";
+import { StudentTable } from "@/components/student-table";
+import { Avatar, PageHeader, ProgressBar, ProgressPie, Stats } from "@/components/ui";
 import { requireUser, type CurrentUser } from "@/lib/auth";
-import { count, formatDate } from "@/lib/format";
+import { count, formatDate, formatGrade } from "@/lib/format";
 import { getLiveClass } from "@/server/live";
+import { listChapters } from "@/server/resources";
 import { getProgress, listStudents } from "@/server/students";
-import { listAllAttempts } from "@/server/tests";
+import { listAllAttempts, listTests } from "@/server/tests";
 
 export default async function HomePage() {
   const user = await requireUser();
@@ -14,13 +18,28 @@ export default async function HomePage() {
   return (
     <>
       {liveClass && (
-        <Link href="/panou/ora-live" className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-pen px-5 py-4 text-white hover:bg-pen-dark">
-          <span className="text-lg font-semibold">Acum în direct: {liveClass.title}</span>
+        <Link href="/panou/ora-live" className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-pen px-5 py-4 text-white hover:bg-pen-dark">
+          <span className="font-semibold">Acum în direct: {liveClass.title}</span>
           <span className="inline-flex items-center gap-2 font-semibold">Intră în oră <ArrowRight className="size-5" aria-hidden="true" /></span>
         </Link>
       )}
       {user.role === "teacher" ? <TeacherHome user={user} /> : <StudentHome user={user} />}
     </>
+  );
+}
+
+/** The burgundy panel at the top of the page, with the turning sphere on the right. */
+function Hero({ label, title, text, children }: { label: string; title: string; text: string; children?: React.ReactNode }) {
+  return (
+    <section className="on-board relative flex min-h-72 items-center overflow-hidden rounded-2xl bg-board p-6 text-chalk sm:p-9">
+      <Sphere className="absolute top-1/2 -right-24 w-88 -translate-y-1/2 max-sm:hidden" />
+      <div className="relative z-10 sm:max-w-[56%]">
+        <p className="text-chalk-dim">{label}</p>
+        <h2 className="mt-2 text-3xl leading-[1.15] font-medium text-cream">{title}</h2>
+        <p className="mt-3 text-base">{text}</p>
+        {children && <div className="mt-7">{children}</div>}
+      </div>
+    </section>
   );
 }
 
@@ -33,122 +52,166 @@ async function StudentHome({ user }: { user: CurrentUser }) {
     <>
       <PageHeader title={`Salut, ${user.name.split(" ")[0]}`} description={`Te pregătești pentru ${user.goal}.`} />
 
-      <section className="card grid gap-8 p-6 sm:p-8 md:grid-cols-[1fr_9rem]">
-        <div>
-          {next ? (
-            <>
-              <p className="font-medium text-muted">Urmează în {next.chapterTitle}</p>
-              <h2 className="mt-1 text-2xl font-medium sm:text-3xl">{next.title}</h2>
-              <p className="mt-2 text-lg text-muted">{next.summary}</p>
-              <Link href={`/panou/resurse/${next.id}`} className="btn btn-primary mt-6">
-                Deschide lecția <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </>
-          ) : (
-            <>
-              <h2 className="text-2xl font-medium">{progress.lessonCount ? "Ai parcurs toată materia" : "Încă nu sunt lecții"}</h2>
-              <p className="mt-2 text-lg text-muted">
-                {progress.lessonCount ? "Recapitulează lecțiile sau exersează la teste." : "Lecțiile apar aici imediat ce profesorul le publică."}
-              </p>
-            </>
-          )}
-        </div>
-        <div className="flex items-center gap-5 md:flex-col md:items-start">
-          <ProgressPie value={progress.percent} label="Materie parcursă" />
-          <div>
-            <p className="font-heading text-4xl font-medium tabular-nums">{progress.percent}%</p>
-            <p className="text-muted">{progress.doneCount} din {count(progress.lessonCount, "lecție", "lecții")}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="mb-4 text-2xl font-medium">Teste de rezolvat</h2>
-        {todo.length > 0 ? (
-          <AttemptList attempts={todo} hrefFor={(attempt) => `/panou/teste/rezolva/${attempt.id}`} />
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
+        {next ? (
+          <Hero label={`Urmează în ${next.chapterTitle}`} title={next.title} text={next.summary}>
+            <Link href={`/panou/resurse/${next.id}`} className="btn btn-light">Deschide lecția <ArrowRight className="size-4" aria-hidden="true" /></Link>
+          </Hero>
+        ) : progress.lessonCount > 0 ? (
+          <Hero label="Felicitări" title="Ai parcurs toată materia" text="Recapitulează lecțiile sau exersează la teste." />
         ) : (
-          <p className="flex items-center gap-2 text-lg text-muted">
-            <CircleCheck className="size-5 text-brand" aria-hidden="true" /> Nu ai niciun test de rezolvat.
-          </p>
+          <Hero label="În curând" title="Încă nu sunt lecții" text="Apar aici imediat ce profesorul le publică." />
         )}
-      </section>
 
-      {progress.graded.length > 0 && (
-        <section className="mt-12">
-          <div className="mb-4 flex items-baseline justify-between gap-4">
-            <h2 className="text-2xl font-medium">Ultimele note</h2>
-            <Link href="/panou/progres" className="font-semibold text-brand underline underline-offset-2">Tot progresul</Link>
+        <section className="card p-5">
+          <div className="flex items-center gap-5">
+            <ProgressPie value={progress.percent} label="Materie parcursă" />
+            <div>
+              <h2 className="font-heading text-4xl leading-none font-medium tabular-nums">{progress.percent}%</h2>
+              <p className="mt-1.5 text-muted">{progress.doneCount} din {count(progress.lessonCount, "lecție", "lecții")}</p>
+            </div>
           </div>
-          <AttemptList attempts={progress.graded.slice(-3).reverse()} hrefFor={(attempt) => `/panou/teste/rezolva/${attempt.id}`} />
+          <ul className="mt-5 space-y-3.5 border-t border-line pt-4">
+            {progress.chapters.map((chapter) => (
+              <li key={chapter.id}>
+                <p className="mb-1.5 flex justify-between gap-3"><span className="truncate font-medium">{chapter.title}</span><span className="text-muted tabular-nums">{chapter.done}/{chapter.lessons.length}</span></p>
+                <ProgressBar value={chapter.percent} label={`Progres la ${chapter.title}`} />
+              </li>
+            ))}
+          </ul>
         </section>
-      )}
+      </div>
+
+      <div className={`mt-9 grid items-start gap-x-5 gap-y-9 ${progress.graded.length > 0 ? "lg:grid-cols-2" : ""}`}>
+        <section>
+          <h2 className="section-title">Teste de rezolvat</h2>
+          {todo.length > 0 ? (
+            <AttemptList attempts={todo} hrefFor={(attempt) => `/panou/teste/rezolva/${attempt.id}`} />
+          ) : (
+            <p className="card flex items-center gap-2.5 px-5 py-4 text-muted">
+              <CircleCheck className="size-5 text-brand" aria-hidden="true" /> Nu ai niciun test de rezolvat.
+            </p>
+          )}
+        </section>
+
+        {progress.graded.length > 0 && (
+          <section>
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="section-title">Ultimele note</h2>
+              <Link href="/panou/progres" className="font-semibold text-brand hover:underline">Tot progresul</Link>
+            </div>
+            <AttemptList attempts={progress.graded.slice(-3).reverse()} hrefFor={(attempt) => `/panou/teste/rezolva/${attempt.id}`} />
+          </section>
+        )}
+      </div>
     </>
   );
 }
 
 async function TeacherHome({ user }: { user: CurrentUser }) {
-  const [students, attempts] = await Promise.all([listStudents(), listAllAttempts()]);
-  const progress = await Promise.all(students.map((student) => getProgress(student)));
+  const [students, attempts, chapters, tests] = await Promise.all([listStudents(), listAllAttempts(), listChapters(user), listTests()]);
+  const lessons = chapters.flatMap((chapter) => chapter.lessons).filter((lesson) => lesson.published);
+  const header = (
+    <PageHeader title={`Bună, ${user.name.split(" ")[0]}`}>
+      <Link href="/panou/resurse/nou" className="btn btn-secondary">Lecție nouă</Link>
+      <Link href="/panou/teste/nou" className="btn btn-primary">Test nou</Link>
+    </PageHeader>
+  );
+
+  if (students.length === 0) {
+    return (
+      <>
+        {header}
+        <Hero label="Totul este pregătit" title="Invită primul elev" text="Trimite-i linkul. După ce își face cont, apare aici și îi poți da teste.">
+          <InviteButton className="btn-light" />
+        </Hero>
+        <h2 className="section-title mt-9">Până atunci</h2>
+        <ul className="card divide-y divide-line overflow-hidden">
+          <Step done={lessons.length > 0} href="/panou/resurse" title="Uită-te prin lecții" text={lessons.length ? `Ai deja ${count(lessons.length, "lecție publicată", "lecții publicate")}. Le poți schimba pe toate.` : "Adaugă prima lecție."} />
+          <Step done={tests.length > 0} href="/panou/teste" title="Verifică testele" text={tests.length ? `Ai ${count(tests.length, "test gata", "teste gata")} de dat elevilor.` : "Creează primul test."} />
+          <Step done={false} href="/panou/ora-live" title="Încearcă ora live" text="Vezi cum arată sala video înainte de prima oră." />
+        </ul>
+      </>
+    );
+  }
+
+  const rows = await Promise.all(students.map(async (student) => ({ student, progress: await getProgress(student) })));
   const toGrade = attempts.filter((attempt) => attempt.status === "submitted");
+  const grades = attempts.flatMap((attempt) => attempt.grade ?? []);
+  const average = grades.reduce((sum, grade) => sum + grade, 0) / grades.length;
 
   return (
     <>
-      <PageHeader
-        title={`Bună, ${user.name.split(" ")[0]}`}
-        description={toGrade.length ? `Ai ${count(toGrade.length, "lucrare", "lucrări")} de corectat.` : "Toate lucrările sunt corectate."}
-      >
-        <Link href="/panou/resurse/nou" className="btn btn-secondary">Lecție nouă</Link>
-        <Link href="/panou/teste/nou" className="btn btn-primary">Test nou</Link>
-      </PageHeader>
+      {header}
+      <Stats
+        items={[
+          { label: "De corectat", value: String(toGrade.length), detail: toGrade.length === 1 ? "lucrare" : "lucrări" },
+          { label: "Elevi", value: String(students.length), detail: students.length === 1 ? "cont activ" : "conturi active" },
+          { label: "Media la teste", value: grades.length ? formatGrade(average) : "–", detail: `din ${count(grades.length, "notă", "note")}` },
+          { label: "Lecții publicate", value: String(lessons.length), detail: `în ${count(chapters.length, "capitol", "capitole")}` },
+        ]}
+      />
 
-      {toGrade.length > 0 && (
-        <section className="mb-12">
-          <h2 className="mb-4 text-2xl font-medium">De corectat</h2>
-          <ul className="card divide-y divide-line">
-            {toGrade.map((attempt) => (
-              <li key={attempt.id}>
-                <Link href={`/panou/teste/corecteaza/${attempt.id}`} className="flex items-center gap-4 rounded-xl px-5 py-4 transition-colors hover:bg-brand-soft/50">
-                  <Avatar name={attempt.studentName} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-lg font-semibold">{attempt.title}</p>
-                    <p className="text-muted">{attempt.studentName}, predat pe {formatDate(attempt.submittedAt!)}</p>
-                  </div>
-                  <span className="hidden font-semibold text-brand sm:block">Corectează</span>
-                  <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="mt-9 grid items-start gap-x-5 gap-y-9 xl:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="min-w-0 space-y-9">
+          <section>
+            <h2 className="section-title">De corectat</h2>
+            {toGrade.length === 0 ? (
+              <p className="card flex items-center gap-2.5 px-5 py-4 text-muted">
+                <CircleCheck className="size-5 text-brand" aria-hidden="true" /> Toate lucrările sunt corectate.
+              </p>
+            ) : (
+              <ul className="card divide-y divide-line overflow-hidden">
+                {toGrade.map((attempt) => (
+                  <li key={attempt.id}>
+                    <Link href={`/panou/teste/corecteaza/${attempt.id}`} className="row">
+                      <Avatar name={attempt.studentName} />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold">{attempt.title}</p>
+                        <p className="text-sm text-muted">{attempt.studentName}, predat pe {formatDate(attempt.submittedAt!)}</p>
+                      </div>
+                      <span className="hidden font-semibold text-brand sm:block">Corectează</span>
+                      <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <section>
+            <h2 className="section-title">Elevii tăi</h2>
+            <StudentTable rows={rows} />
+          </section>
+        </div>
 
-      <section>
-        <h2 className="mb-4 text-2xl font-medium">Elevii tăi</h2>
-        {students.length === 0 ? (
-          <EmptyState icon={Users} title="Niciun elev încă" text="Trimite-le elevilor adresa site-ului. După ce își fac cont, apar aici." />
-        ) : (
-          <ul className="grid gap-4 md:grid-cols-2">
-            {students.map((student, i) => (
-              <li key={student.id}>
-                <Link href={`/panou/elevi/${student.id}`} className="card block p-5 transition-colors hover:border-brand">
-                  <div className="flex items-center gap-3">
-                    <Avatar name={student.name} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-lg font-semibold">{student.name}</p>
-                      <p className="text-muted">{student.goal}</p>
-                    </div>
-                    {progress[i].average !== null && <Grade value={progress[i].average!} />}
-                  </div>
-                  <div className="mt-4 flex items-center gap-3">
-                    <div className="flex-1"><ProgressBar value={progress[i].percent} label={`Materie parcursă de ${student.name}`} /></div>
-                    <span className="w-10 text-right font-medium text-muted tabular-nums">{progress[i].percent}%</span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+        <aside className="grid gap-5 md:grid-cols-2 xl:grid-cols-1 xl:pt-9">
+          <section className="on-board rounded-2xl bg-board p-6 text-chalk">
+            <Video className="size-6 text-rose" strokeWidth={1.75} aria-hidden="true" />
+            <h2 className="mt-4 text-xl font-medium text-cream">Ora live</h2>
+            <p className="mt-1.5">Elevii văd butonul de intrare imediat ce pornești ora.</p>
+            <Link href="/panou/ora-live" className="btn btn-light mt-5">Pornește o oră</Link>
+          </section>
+          <section className="card p-6">
+            <h2 className="text-xl font-medium">Elev nou?</h2>
+            <p className="mt-1.5 mb-5 text-muted">Trimite-i linkul și își face singur cont.</p>
+            <InviteButton />
+          </section>
+        </aside>
+      </div>
     </>
+  );
+}
+
+function Step({ done, href, title, text }: { done: boolean; href: string; title: string; text: string }) {
+  return (
+    <li>
+      <Link href={href} className="row">
+        <span className={`grid size-7 shrink-0 place-items-center rounded-full ${done ? "bg-brand text-white" : "border-2 border-field"}`}>
+          {done && <Check className="size-4" strokeWidth={3} aria-label="Gata" />}
+        </span>
+        <span className="min-w-0 flex-1"><span className="block font-semibold">{title}</span><span className="block text-muted">{text}</span></span>
+        <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden="true" />
+      </Link>
+    </li>
   );
 }

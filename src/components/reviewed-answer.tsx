@@ -20,7 +20,7 @@ export function ReviewedAnswer({ item: { question, answer }, number, children }:
             const correct = i === question.correctOption;
             const chosen = i === answer.choice;
             return (
-              <li key={i} className={`flex min-h-12 items-center gap-3 rounded-lg border px-4 ${correct ? "border-brand bg-brand-soft" : chosen ? "border-pen bg-pen-soft" : "border-line"}`}>
+              <li key={i} className={`flex min-h-12 items-center gap-3 rounded-lg border px-4 ${correct ? "border-brand bg-cream" : chosen ? "border-pen bg-pen-soft" : "border-line"}`}>
                 {correct ? <Check className="size-5 shrink-0 text-brand" aria-label="Corect" /> : chosen ? <X className="size-5 shrink-0 text-pen" aria-label="Greșit" /> : <span className="size-5 shrink-0" />}
                 <Markdown small>{option}</Markdown>
                 {chosen && <span className="ml-auto shrink-0 text-sm font-semibold">răspunsul ales</span>}

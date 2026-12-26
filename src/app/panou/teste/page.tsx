@@ -24,8 +24,8 @@ async function StudentTests({ studentId }: { studentId: string }) {
     <>
       <PageHeader title="Teste" description="Cronometrul pornește abia când apeși „Începe testul”." />
       {attempts.length === 0 && <EmptyState icon={Timer} title="Niciun test încă" text="Testele apar aici când ți le dă profesorul." />}
-      {open.length > 0 && <section className="mb-12"><h2 className="mb-4 text-2xl font-medium">De rezolvat</h2><AttemptList attempts={open} hrefFor={href} /></section>}
-      {finished.length > 0 && <section><h2 className="mb-4 text-2xl font-medium">Predate</h2><AttemptList attempts={finished} hrefFor={href} /></section>}
+      {open.length > 0 && <section className="mb-12"><h2 className="section-title">De rezolvat</h2><AttemptList attempts={open} hrefFor={href} /></section>}
+      {finished.length > 0 && <section><h2 className="section-title">Predate</h2><AttemptList attempts={finished} hrefFor={href} /></section>}
     </>
   );
 }
@@ -42,15 +42,15 @@ async function TeacherTests() {
           <Link href="/panou/teste/nou" className="btn btn-primary">Creează primul test</Link>
         </EmptyState>
       ) : (
-        <ul className="card divide-y divide-line">
+        <ul className="card divide-y divide-line overflow-hidden">
           {tests.map((test) => {
             const waiting = test.attempts.filter((a) => a.status === "submitted").length;
             const handedIn = test.attempts.filter((a) => a.submittedAt).length;
             return (
               <li key={test.id}>
-                <Link href={`/panou/teste/${test.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-5 py-4 transition-colors hover:bg-brand-soft/50 sm:flex-nowrap">
+                <Link href={`/panou/teste/${test.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-paper sm:flex-nowrap">
                   <div className="min-w-0 flex-1">
-                    <p className="text-lg font-semibold">{test.title}</p>
+                    <p className="font-semibold">{test.title}</p>
                     <p className="text-muted">
                       {count(test.questionCount, "întrebare", "întrebări")}, {count(test.durationMinutes, "minut", "minute")}.{" "}
                       {test.attempts.length === 0 ? "Încă nedat elevilor." : `Predat de ${handedIn} din ${count(test.attempts.length, "elev", "elevi")}.`}

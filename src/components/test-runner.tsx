@@ -137,7 +137,7 @@ export function TestRunner({ attemptId, questions, remainingMs }: { attemptId: s
       <div className="mt-8 flex flex-wrap items-center gap-3">
         {confirming ? (
           <>
-            <p className="w-full text-lg font-semibold">
+            <p className="w-full font-semibold">
               {answered < questions.length ? `Ai ${questions.length - answered} fără răspuns. Predai testul așa?` : "Predai testul? După aceea nu mai poți schimba răspunsurile."}
             </p>
             <button type="button" disabled={locked} onClick={() => send(true)} className="btn btn-primary">

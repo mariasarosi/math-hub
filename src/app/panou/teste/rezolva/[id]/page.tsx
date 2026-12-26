@@ -29,7 +29,7 @@ export default async function TakeTestPage({ params }: { params: Promise<{ id: s
         <PageHeader title={attempt.title} description={attempt.description} back={back} />
         <section className="card max-w-xl p-6 sm:p-8">
           <p className="text-2xl font-bold">{count(attempt.questionCount, "întrebare", "întrebări")} în {count(attempt.durationMinutes, "minut", "minute")}</p>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-lg text-muted">
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">
             <li>Cronometrul nu se oprește dacă închizi pagina.</li>
             <li>Răspunsurile se salvează singure.</li>
             <li>Când expiră timpul, testul se predă automat.</li>

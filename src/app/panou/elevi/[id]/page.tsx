@@ -26,7 +26,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
       <ProgressView progress={progress} />
       {progress.attempts.length > 0 && (
         <section className="mt-12">
-          <h2 className="mb-4 text-2xl font-medium">Toate testele</h2>
+          <h2 className="section-title">Toate testele</h2>
           <AttemptList attempts={progress.attempts} hrefFor={(attempt) => (attempt.submittedAt ? `/panou/teste/corecteaza/${attempt.id}` : `/panou/teste/${attempt.testId}`)} />
         </section>
       )}
