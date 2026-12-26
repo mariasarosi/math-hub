@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Timer } from "lucide-react";
 import { AttemptList } from "@/components/attempt-list";
-import { Badge, EmptyState, PageHeader } from "@/components/ui";
+import { Note } from "@/components/hand";
+import { EmptyState, PageHeader } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { count } from "@/lib/format";
 import { listStudentAttempts, listTests } from "@/server/tests";
@@ -24,7 +25,7 @@ async function StudentTests({ studentId }: { studentId: string }) {
     <>
       <PageHeader title="Teste" description="Cronometrul pornește abia când apeși „Începe testul”." />
       {attempts.length === 0 && <EmptyState icon={Timer} title="Niciun test încă" text="Testele apar aici când ți le dă profesorul." />}
-      {open.length > 0 && <section className="mb-12"><h2 className="section-title">De rezolvat</h2><AttemptList attempts={open} hrefFor={href} /></section>}
+      {open.length > 0 && <section className="mb-12"><h2 className="section-title flex items-center gap-3">De rezolvat <Note>hai că poți!</Note></h2><AttemptList attempts={open} hrefFor={href} /></section>}
       {finished.length > 0 && <section><h2 className="section-title">Predate</h2><AttemptList attempts={finished} hrefFor={href} /></section>}
     </>
   );
@@ -49,14 +50,14 @@ async function TeacherTests() {
             return (
               <li key={test.id}>
                 <Link href={`/panou/teste/${test.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-paper sm:flex-nowrap">
-                  <div className="min-w-0 flex-1">
+                  <div className={`min-w-0 flex-1 ${waiting > 0 ? "max-sm:basis-full" : ""}`}>
                     <p className="font-semibold">{test.title}</p>
                     <p className="text-muted">
                       {count(test.questionCount, "întrebare", "întrebări")}, {count(test.durationMinutes, "minut", "minute")}.{" "}
                       {test.attempts.length === 0 ? "Încă nedat elevilor." : `Predat de ${handedIn} din ${count(test.attempts.length, "elev", "elevi")}.`}
                     </p>
                   </div>
-                  {waiting > 0 && <Badge tone="amber">{waiting} de corectat</Badge>}
+                  {waiting > 0 && <Note className="text-pen">{waiting} de corectat</Note>}
                   <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden="true" />
                 </Link>
               </li>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Check, Pencil } from "lucide-react";
+import { Note } from "@/components/hand";
 import { Badge, EmptyState, PageHeader, Shape } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { LEVELS } from "@/lib/constants";
@@ -15,6 +16,8 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
   const { examen } = await searchParams;
   const level = LEVELS.find((l) => l === examen) ?? LEVELS.find((l) => l === user.goal) ?? LEVELS[0];
   const chapters = (await listChapters(user)).filter((chapter) => chapter.level === level && (isTeacher || chapter.lessons.length > 0));
+
+  const next = isTeacher ? undefined : chapters.flatMap((chapter) => chapter.lessons).find((lesson) => !lesson.done);
 
   return (
     <>
@@ -50,7 +53,7 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
         {chapters.map((chapter, index) => (
           <section key={chapter.id} className="grid gap-x-10 gap-y-4 md:grid-cols-[16rem_1fr]">
             <div>
-              <div className="mb-3"><Shape index={index} /></div>
+              <div className="mb-3"><Shape index={index} large /></div>
               <h2 className="text-xl font-medium">{chapter.title}</h2>
               <p className="mt-1.5 text-muted">{chapter.description}</p>
               {isTeacher ? (
@@ -58,7 +61,10 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
                   <Pencil className="size-4" aria-hidden="true" /> Editează capitolul
                 </Link>
               ) : (
-                <p className="mt-2 font-semibold text-brand-dark">{chapter.lessons.filter((l) => l.done).length} din {chapter.lessons.length} parcurse</p>
+                <p className="mt-2 flex items-center gap-3 font-semibold text-brand-dark">
+                  {chapter.lessons.filter((l) => l.done).length} din {chapter.lessons.length} parcurse
+                  {chapter.lessons.every((l) => l.done) && <Note>bravo!</Note>}
+                </p>
               )}
             </div>
             {chapter.lessons.length === 0 ? (
@@ -74,6 +80,7 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold">{lesson.title}</span>
                         <span className="block text-muted">{lesson.summary}</span>
+                        {lesson === next && <span className="mt-1 block"><Note arrow="left">{chapters.some((c) => c.lessons.some((l) => l.done)) ? "aici ai rămas" : "începe de aici"}</Note></span>}
                       </span>
                       <span className="flex shrink-0 flex-col items-end gap-1 text-muted">
                         <span title={count(lesson.minutes, "minut", "minute")}>{lesson.minutes} min</span>

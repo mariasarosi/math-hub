@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth";
-import { formatGrade } from "@/lib/format";
-import { Avatar, ProgressBar } from "./ui";
+import { Avatar, Grade, ProgressBar } from "./ui";
 
 type Row = { student: CurrentUser; progress: { percent: number; average: number | null } };
 
@@ -36,7 +35,7 @@ export function StudentTable({ rows }: { rows: Row[] }) {
                 </span>
               </td>
               <td className="text-right font-bold tabular-nums">
-                {progress.average === null ? <span className="font-normal text-muted">–</span> : formatGrade(progress.average)}
+                {progress.average === null ? <span className="font-normal text-muted">–</span> : <Grade value={progress.average} />}
               </td>
             </tr>
           ))}

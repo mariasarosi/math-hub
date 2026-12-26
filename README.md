@@ -6,7 +6,7 @@
 
 An online tutoring platform for students preparing for the Romanian national math exams (Evaluarea Națională and Bacalaureat). The teacher publishes lessons, gives timed tests and holds live video classes. Students see what comes next and how much is left. The interface is in Romanian.
 
-![Landing page with a glowing sphere](docs/screenshots/landing.png)
+![Landing page with a glowing sphere](docs/screenshots/landing.jpg)
 
 ## Features
 

@@ -8,7 +8,7 @@
   --font-sans: var(--font-hanken);
   --font-heading: var(--font-jost);
   --font-display: var(--font-newsreader); /* large titles on the landing and login pages */
-  --font-hand: var(--font-mynerve); /* notes written by hand on the landing page */
+  --font-hand: var(--font-mynerve); /* notes written by hand, see components/hand.tsx */
 
   --color-board: #6b3037; /* burgundy: dark panels */
   --color-rose: #d4a59a;
@@ -120,6 +120,7 @@
   .prose ol { @apply list-decimal space-y-1.5 pl-6; }
   .prose a { @apply font-medium text-brand underline underline-offset-2; }
   .prose blockquote { @apply rounded-xl bg-pen-soft px-4 py-3; }
+  .prose blockquote::before { content: "atenție!"; @apply mb-1 block origin-left -rotate-2 font-hand text-[1.3rem] leading-tight text-pen; }
   .prose code { @apply rounded bg-paper px-1.5 py-0.5 text-[0.9em]; }
   .prose table { @apply w-full border-collapse text-left; }
   .prose th { @apply border-b-2 border-ink/70 px-3 py-2 font-semibold; }

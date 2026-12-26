@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Hourglass } from "lucide-react";
 import { SubmitButton } from "@/components/buttons";
+import { Note } from "@/components/hand";
 import { ReviewedAnswer } from "@/components/reviewed-answer";
 import { TestRunner } from "@/components/test-runner";
 import { EmptyState, Grade, PageHeader } from "@/components/ui";
@@ -34,7 +35,7 @@ export default async function TakeTestPage({ params }: { params: Promise<{ id: s
             <li>Răspunsurile se salvează singure.</li>
             <li>Când expiră timpul, testul se predă automat.</li>
           </ul>
-          <form action={startAttempt.bind(null, attempt.id)} className="mt-6"><SubmitButton>Începe testul</SubmitButton></form>
+          <form action={startAttempt.bind(null, attempt.id)} className="mt-6 flex items-center gap-3"><SubmitButton>Începe testul</SubmitButton><Note>succes!</Note></form>
         </section>
       </>
     );
@@ -53,7 +54,7 @@ export default async function TakeTestPage({ params }: { params: Promise<{ id: s
     return (
       <>
         <PageHeader title={attempt.title} back={back} />
-        <EmptyState icon={Hourglass} title="Testul a fost predat" text="Profesorul îl corectează. Nota, observațiile și rezolvările apar aici." />
+        <EmptyState icon={Hourglass} title="Testul a fost predat" text="Profesorul îl corectează. Nota, observațiile și rezolvările apar aici." note="gata, acum respiră!" />
       </>
     );
   }
@@ -64,12 +65,12 @@ export default async function TakeTestPage({ params }: { params: Promise<{ id: s
       <PageHeader title={attempt.title} description={`${formatNumber(attempt.points)} din ${formatNumber(attempt.total)} puncte, plus un punct din oficiu.`} back={back}>
         <Grade value={attempt.grade!} large />
       </PageHeader>
-      {attempt.feedback && <p className="mb-6 rounded-xl bg-pen-soft px-6 py-5 text-lg font-medium text-pen">{attempt.feedback}</p>}
+      {attempt.feedback && <p className="mb-6 rounded-xl bg-pen-soft px-6 py-5 font-hand text-2xl leading-snug text-pen">{attempt.feedback}</p>}
       <ol className="space-y-6">
         {items.map((item, index) => (
           <ReviewedAnswer key={item.question.id} item={item} number={index + 1}>
-            <p className="font-semibold text-pen">{formatNumber(item.answer.points ?? 0)} din {formatNumber(item.question.points)} puncte</p>
-            {item.answer.comment && <p className="mt-1 text-pen">{item.answer.comment}</p>}
+            <p className="font-hand text-[1.3rem] leading-tight text-pen">{formatNumber(item.answer.points ?? 0)} din {formatNumber(item.question.points)} puncte</p>
+            {item.answer.comment && <p className="mt-1.5 font-hand text-[1.3rem] leading-snug text-pen">{item.answer.comment}</p>}
           </ReviewedAnswer>
         ))}
       </ol>

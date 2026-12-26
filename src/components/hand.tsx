@@ -1,4 +1,4 @@
-/* Notes written by hand on the landing page, like on a blackboard or in a notebook. */
+/* Everything that looks written by hand. Burgundy notes are hints, the red pen belongs to the teacher. */
 
 /** A line drawn by hand. It draws itself once, after `delay` milliseconds. */
 function Stroke({ d, delay }: { d: string; delay: number }) {
@@ -39,5 +39,29 @@ export function PenLoop({ className }: { className?: string }) {
     <svg {...pen} viewBox="0 0 112 60" preserveAspectRatio="none" strokeWidth="2.4" className={className}>
       <path d="M72 5C40 0 8 9 5 29c-3 19 27 28 55 27 27-1 49-10 47-28C105 12 79 3 46 7" pathLength="1" vectorEffect="non-scaling-stroke" className="draw" style={{ animationDuration: "450ms" }} />
     </svg>
+  );
+}
+
+const arrows = {
+  left: "M36 6C27 17 17 20 5 17M12 10c-3 2-5 4-7 7 3 2 5 4 8 7",
+  right: "M4 6c9 11 19 14 31 11M28 10c3 2 5 4 7 7-3 2-5 4-8 7",
+  down: "M12 3c-3 8-2 16 5 23M9 22c3 2 5 3 8 4 1-3 2-6 2-9",
+};
+
+/**
+ * A short note written by hand. Use at most one or two on a page.
+ * The arrow points to what the note is about.
+ * On a phone the note moves under the button, so the left arrow is hidden.
+ */
+export function Note({ arrow, className = "text-brand", children }: { arrow?: keyof typeof arrows; className?: string; children: React.ReactNode }) {
+  const line = arrow && (
+    <svg {...pen} viewBox="0 0 40 28" strokeWidth="2" className={`h-6 w-9 shrink-0 ${arrow === "left" ? "max-sm:hidden" : ""}`}><path d={arrows[arrow]} /></svg>
+  );
+  return (
+    <span className={`inline-flex items-center gap-1.5 font-hand text-[1.3rem] leading-tight ${className}`}>
+      {arrow === "left" && line}
+      <span className="-rotate-2">{children}</span>
+      {arrow !== "left" && line}
+    </span>
   );
 }

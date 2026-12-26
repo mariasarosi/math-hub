@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUp, BookOpen, FileText, LoaderCircle } from "lucide-react";
 import type { AssistantEvent } from "@/app/api/assistant/route";
 import type { Source } from "@/db/schema";
+import { Note } from "./hand";
 import { Markdown } from "./markdown";
 import { FormError } from "./ui";
 
@@ -68,7 +69,7 @@ export function AssistantChat({ history }: { history: Message[] }) {
     <div>
       {messages.length === 0 && (
         <section className="mb-6">
-          <h2 className="mb-3 font-semibold">Poți începe cu</h2>
+          <h2 className="mb-3"><Note arrow="down">întreabă-mă, de exemplu</Note></h2>
           <div className="flex flex-wrap gap-2">
             {EXAMPLES.map((example) => <button key={example} type="button" onClick={() => ask(example)} className="btn btn-secondary">{example}</button>)}
           </div>
@@ -88,7 +89,7 @@ export function AssistantChat({ history }: { history: Message[] }) {
               <FormError message={message.error} />
               {message.sources.length > 0 && (
                 <div className="mt-5 border-t border-line pt-4">
-                  <h3 className="mb-1 font-semibold">Unde găsești în materiale</h3>
+                  <h3 className="mb-1"><Note arrow="down">uite unde scrie</Note></h3>
                   <ol>
                     {message.sources.map((source, i) => {
                       const isFile = source.href.startsWith("/api/");
