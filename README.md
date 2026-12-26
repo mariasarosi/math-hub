@@ -6,7 +6,17 @@
 
 An online tutoring platform for students preparing for the Romanian national math exams (Evaluarea Națională and Bacalaureat). The teacher publishes lessons, gives timed tests and holds live video classes. Students see what comes next and how much is left. The interface is in Romanian.
 
-![Landing page with a glowing sphere](docs/screenshots/landing.jpg)
+![A short tour: landing page, lesson, timed test, progress and grading](docs/tour.webp)
+
+## Try it in the browser
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mariasarosi/math-hub?quickstart=1)
+
+Nothing to install, only a free GitHub account. Press the button, then **Create codespace**. After a few minutes the app opens in a new tab (if the browser blocks it, press **Open in Browser**). You get your own private copy, with starter lessons and tests:
+
+1. Create an account. The first one is the **teacher**.
+2. Open the same address in a private window, sign in to GitHub there and create a **student** account.
+3. As the teacher, give the student a test, then grade it.
 
 ## Features
 
@@ -25,7 +35,7 @@ An online tutoring platform for students preparing for the Romanian national mat
 | **Student progress** | **Study assistant** |
 | ![Progress and grades of a student](docs/screenshots/student-progress.png) | ![An answer with a link to the lesson](docs/screenshots/assistant.png) |
 
-## Run it
+## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22 or newer. There is nothing else to set up: the app creates a local database with starter lessons and tests.
 

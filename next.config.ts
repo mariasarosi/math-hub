@@ -7,7 +7,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/**": ["./drizzle/**/*"] },
   experimental: {
     // Lesson attachments are uploaded through a Server Action.
-    serverActions: { bodySizeLimit: "10mb" },
+    serverActions: {
+      bodySizeLimit: "10mb",
+      // GitHub Codespaces shows the app through its own address, so forms arrive from there.
+      allowedOrigins: process.env.CODESPACES ? ["*.app.github.dev", "localhost:3000"] : [],
+    },
   },
   turbopack: {
     rules: {

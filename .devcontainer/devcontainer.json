@@ -1,0 +1,12 @@
+{
+  // Opens the project in GitHub Codespaces: installs it, builds it and shows the app in the browser.
+  "name": "Math Hub",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "updateContentCommand": "npm ci && npm run build",
+  "waitFor": "updateContentCommand",
+  "postAttachCommand": "npm start",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Math Hub", "onAutoForward": "openBrowser" }
+  }
+}
