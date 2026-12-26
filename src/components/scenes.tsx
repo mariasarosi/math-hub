@@ -6,6 +6,9 @@ import { useTime } from "./figures";
 
 /* The small pictures of the landing page: soft light, one color, slow movement. */
 
+/** Wider than the drawing itself: on a wide card more of the room shows, on a narrow card only the middle. */
+const wideView = "-90 0 580 260";
+
 const frame = { viewBox: "0 0 400 260", preserveAspectRatio: "xMidYMid slice", "aria-hidden": true } as const;
 
 /** The colors of light and shadow, shared by all the pictures. Each picture needs its own ids. */
@@ -42,8 +45,8 @@ function Light({ id }: { id: string }) {
 function Room({ id, floor = 190 }: { id: string; floor?: number }) {
   return (
     <>
-      <path d="M0 0H400V260H0Z" fill={`url(#${id}wall)`} />
-      <path d={`M0 ${floor}H400V260H0Z`} fill={`url(#${id}floor)`} />
+      <path d="M-90 0H490V260H-90Z" fill={`url(#${id}wall)`} />
+      <path d={`M-90 ${floor}H490V260H-90Z`} fill={`url(#${id}floor)`} />
     </>
   );
 }
@@ -53,6 +56,8 @@ const Shadow = ({ id, x, y, width }: { id: string; x: number; y: number; width: 
 );
 
 const duneColors = [["#e8c9bc", "#d9aca0"], ["#dcb3a7", "#b98379"], ["#c4938a", "#935a58"], ["#a06a67", "#5d292f"]];
+
+const note = { fill: "none", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 /** Hills made of sine waves, for the lessons. */
 export function DunesScene({ className }: { className?: string }) {
@@ -70,6 +75,10 @@ export function DunesScene({ className }: { className?: string }) {
       <path d="M0 0H400V400H0Z" fill={`url(#${id}sky)`} />
       <circle cx="262" cy="150" r="120" fill={`url(#${id}sun)`} />
       {duneColors.map((_, i) => <path key={i} d={dune(i, time)} fill={`url(#${id}dune${i})`} stroke="#fff3e8" strokeOpacity="0.45" />)}
+      <g {...note} stroke="#6b3037">
+        <text x="38" y="112" fontSize="31" transform="rotate(-6 38 112)" fill="#6b3037" stroke="none" className="font-hand">y = sin x</text>
+        <path d="M92 128c-6 22-3 42 12 62M91 184c5 2 9 4 13 7 2-6 3-10 3-15" />
+      </g>
     </svg>
   );
 }
@@ -101,7 +110,7 @@ export function StepsScene({ className }: { className?: string }) {
   const id = useId();
   const lift = 5 * Math.sin(time * 0.7);
   return (
-    <svg ref={svg} {...frame} className={className}>
+    <svg ref={svg} {...frame} viewBox={wideView} className={className}>
       <Light id={id} />
       <Room id={id} floor={180} />
       <Shadow id={id} x={215} y={222} width={150} />
@@ -116,6 +125,10 @@ export function StepsScene({ className }: { className?: string }) {
       })}
       <ellipse cx="308" cy="88" rx={16 - lift / 2} ry="4.5" fill="#4a1d22" opacity="0.4" />
       <circle cx="308" cy={61 - lift} r="21" fill={`url(#${id}ball)`} />
+      <g {...note} stroke="#6b3037">
+        <text x="150" y="62" fontSize="25" transform="rotate(-4 150 62)" fill="#6b3037" stroke="none" className="font-hand">ești aici</text>
+        <path d="M242 50c12-7 24-7 36 1M269 42c4 3 7 6 10 10-5 1-9 2-14 4" />
+      </g>
     </svg>
   );
 }
@@ -125,7 +138,7 @@ export function CubeScene({ className }: { className?: string }) {
   const { svg, time } = useTime();
   const id = useId();
   return (
-    <svg ref={svg} {...frame} className={className}>
+    <svg ref={svg} {...frame} viewBox={wideView} className={className}>
       <Light id={id} />
       <Room id={id} floor={200} />
       <path d="M118 200V112A82 82 0 0 1 282 112V200Z" fill="#fff6ec" />
@@ -147,7 +160,7 @@ export function FocusScene({ className }: { className?: string }) {
     <svg ref={svg} {...frame} className={className}>
       <Light id={id} />
       <radialGradient id={`${id}glow`}><stop stopColor="#fffaf2" /><stop offset="0.25" stopColor="#ffe9da" stopOpacity="0.8" /><stop offset="1" stopColor="#ffe9da" stopOpacity="0" /></radialGradient>
-      <path d="M0 0H400V260H0Z" fill={`url(#${id}dark)`} />
+      <path d="M-90 0H490V260H-90Z" fill={`url(#${id}dark)`} />
       <g transform="translate(200 118) scale(0.72) translate(-200 -200)">
         <circle cx={focusFigure.focus[0]} cy={focusFigure.focus[1]} r="150" fill={`url(#${id}glow)`} opacity="0.75" />
         <path d={focusFigure.rays} fill="none" stroke="#ffe9da" strokeOpacity="0.4" />

@@ -23,6 +23,7 @@ Intră cu contul tău. De acolo adaugi și modifici lecții, capitole, fișiere 
 | Textele primei pagini și ordinea cardurilor | `src/app/page.tsx`, lista `cards` |
 | Sfera luminoasă: viteză, culori | `src/lib/glow.ts`, `TURN_SECONDS` este timpul unei rotații |
 | Întrebarea de pe prima pagină | `src/components/question-preview.tsx` |
+| Notițele scrise de mână (r, A = 4πr², sublinierea) | `src/components/hand.tsx` |
 | Imaginile de pe carduri și culorile lor | `src/components/scenes.tsx` |
 | Forma și viteza figurilor | `src/lib/figures.ts` |
 | Meniul din stânga | `src/components/nav.tsx` |
