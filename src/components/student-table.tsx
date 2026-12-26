@@ -11,20 +11,20 @@ export function StudentTable({ rows }: { rows: Row[] }) {
     <div className="card overflow-hidden">
       <table className="w-full text-left">
         <thead className="border-b border-line text-sm text-muted">
-          <tr className="[&>th]:px-5 [&>th]:py-2.5 [&>th]:font-medium">
+          <tr className="[&>th]:px-3.5 sm:[&>th]:px-5 [&>th]:py-2.5 [&>th]:font-medium">
             <th scope="col">Elev</th>
-            <th scope="col" className="w-1/3">Materie parcursă</th>
+            <th scope="col" className="w-1/3">Parcurs</th>
             <th scope="col" className="text-right">Media</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
           {rows.map(({ student, progress }) => (
-            <tr key={student.id} className="relative transition-colors hover:bg-paper [&>td]:px-5 [&>td]:py-3">
+            <tr key={student.id} className="relative transition-colors hover:bg-paper [&>td]:px-3.5 sm:[&>td]:px-5 [&>td]:py-3">
               <td>
                 <span className="flex items-center gap-3">
                   <span className="hidden sm:block"><Avatar name={student.name} /></span>
                   <span>
-                    <Link href={`/panou/elevi/${student.id}`} className="font-semibold after:absolute after:inset-0">{student.name}</Link>
+                    <Link href={`/panou/elevi/${student.id}`} className="font-semibold wrap-anywhere after:absolute after:inset-0">{student.name}</Link>
                     <span className="block text-sm text-muted">{student.goal}</span>
                   </span>
                 </span>

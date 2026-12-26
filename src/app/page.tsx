@@ -39,11 +39,11 @@ export default async function HomePage() {
           <div className="max-lg:ml-auto"><PauseButton /></div>
         </header>
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-8 sm:px-10 lg:my-auto lg:pt-0 lg:pb-24">
-          <h1 className="text-[2.75rem] leading-[1.04] font-medium text-cream sm:max-w-[13ch] sm:text-6xl xl:text-7xl">
+          <h1 className="rise text-[2.75rem] leading-[1.04] font-medium text-cream sm:max-w-[13ch] sm:text-6xl xl:text-7xl">
             Pregătirea la matematică, <span className="whitespace-nowrap">într-un</span> singur loc
           </h1>
-          <p className="mt-6 text-lg text-chalk">Evaluarea Națională și Bacalaureat</p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <p className="rise mt-6 text-lg text-chalk [animation-delay:70ms]">Evaluarea Națională și Bacalaureat</p>
+          <div className="rise mt-9 flex flex-wrap gap-3 [animation-delay:120ms]">
             {user ? (
               <Link href="/panou" className="btn btn-light min-h-12">Continuă <ArrowRight className="size-4" aria-hidden="true" /></Link>
             ) : ready ? (
@@ -71,7 +71,7 @@ export default async function HomePage() {
             {Preview ? (
               <div>
                 <Figure className="mx-auto w-full max-w-md lg:mr-0 lg:max-w-[min(35rem,62dvh)]" />
-                <div className="relative mx-auto -mt-6 max-w-sm lg:mx-0 lg:-mt-16"><Preview /></div>
+                <div className="preview relative mx-auto -mt-6 max-w-sm lg:mx-0 lg:-mt-16"><Preview /></div>
               </div>
             ) : (
               <Figure className="mx-auto w-full max-w-2xl" />

@@ -12,7 +12,7 @@ export function AttemptList({ attempts, hrefFor }: { attempts: Attempt[]; hrefFo
         const href = hrefFor(attempt);
         const content = (
           <>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-full sm:basis-0">
               <p className="font-semibold">{attempt.title}</p>
               <p className="text-muted">
                 {attempt.submittedAt

@@ -153,7 +153,7 @@ async function TeacherHome({ user }: { user: CurrentUser }) {
       />
 
       <div className="mt-9 grid items-start gap-x-5 gap-y-9 xl:grid-cols-[minmax(0,1fr)_21rem]">
-        <div className="space-y-9">
+        <div className="min-w-0 space-y-9">
           <section>
             <h2 className="section-title">De corectat</h2>
             {toGrade.length === 0 ? (

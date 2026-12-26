@@ -25,7 +25,7 @@ export function PageHeader({
         </Link>
       )}
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-2xl min-w-0">
+        <div className="max-w-2xl min-w-0 wrap-anywhere">
           <h1 className="text-3xl font-medium sm:text-[2rem] sm:leading-tight">{title}</h1>
           {description && <p className="mt-1.5 text-base text-muted">{description}</p>}
         </div>

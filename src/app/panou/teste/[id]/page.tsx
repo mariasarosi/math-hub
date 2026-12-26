@@ -40,7 +40,7 @@ export default async function TestPage({ params }: { params: Promise<{ id: strin
             {attempts.map((attempt) => (
               <li key={attempt.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5">
                 <Avatar name={attempt.studentName} />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 wrap-anywhere">
                   <p className="font-semibold">{attempt.studentName}</p>
                   <p className="text-muted">
                     {attempt.submittedAt ? `Predat pe ${formatDate(attempt.submittedAt)}` : attempt.startedAt ? "Lucrează acum" : `Primit pe ${formatDate(attempt.assignedAt)}`}

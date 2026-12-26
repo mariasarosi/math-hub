@@ -30,7 +30,7 @@ export function QuestionPreview() {
         <legend className="font-heading text-lg font-medium">Cât este √50?</legend>
         <div className="mt-3 grid grid-cols-3 gap-2">
           {options.map((option, i) => (
-            <label key={i} className={`grid min-h-12 cursor-pointer place-items-center rounded-[0.625rem] border transition-colors has-focus-visible:outline-2 ${choice === i ? (i === 0 ? "border-brand bg-brand text-white" : "border-pen bg-pen-soft text-pen") : "border-field hover:border-brand"}`}>
+            <label key={i} className={`grid min-h-12 cursor-pointer place-items-center rounded-[0.625rem] border press has-focus-visible:outline-2 ${choice === i ? (i === 0 ? "border-brand bg-brand text-white" : "border-pen bg-pen-soft text-pen") : "border-field hover:border-brand"}`}>
               <input type="radio" name="exemplu" checked={choice === i} onChange={() => setChoice(i)} className="sr-only" />
               <Markdown small>{option}</Markdown>
             </label>

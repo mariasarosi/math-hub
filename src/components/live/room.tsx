@@ -192,7 +192,7 @@ function EndButton({ classId }: { classId: string }) {
 
 function Control({ on, icon: Icon, label, onClick }: { on: boolean; icon: LucideIcon; label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className={`grid size-12 place-items-center rounded-full transition-colors ${on ? "bg-white/14 hover:bg-white/24" : "bg-pen hover:bg-pen-dark"}`}>
+    <button type="button" onClick={onClick} aria-label={label} title={label} className={`grid size-12 place-items-center rounded-full press ${on ? "bg-white/14 hover:bg-white/24" : "bg-pen hover:bg-pen-dark"}`}>
       <Icon className="size-5" aria-hidden="true" />
     </button>
   );
