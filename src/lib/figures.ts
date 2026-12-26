@@ -32,7 +32,7 @@ const project = ([x, y]: Point3): Point => [CENTER + RADIUS * x, CENTER - RADIUS
 
 /** A turning globe. Lines on the far side come back separately, to be drawn fainter. */
 export function sphere(time: number) {
-  const turn = time * 0.35;
+  const turn = time * 0.07; // a full turn takes 90 seconds
   const curves = [
     ...range(MERIDIANS).map((i) => range(37).map((j) => onSphere(turn + (i * TAU) / MERIDIANS, -Math.PI / 2 + (j * Math.PI) / 36))),
     ...range(5).map((i) => range(73).map((j) => onSphere((j * TAU) / 72, ((i - 2) * Math.PI) / 6))),
@@ -72,65 +72,27 @@ export function sphere(time: number) {
   return { front, back, light: slice(0) + slice(6), dark: slice(3) + slice(9) };
 }
 
-/* ------------------------------- Sine from a circle ------------------------------ */
+/* ------------------------------------- Dunes ------------------------------------ */
 
-export function sine(time: number) {
-  const angle = (time * 0.8) % TAU;
-  const r = 78;
-  const circle: Point = [92, CENTER];
-  const start = 196;
-  const tip: Point = [circle[0] + r * Math.cos(angle), CENTER - r * Math.sin(angle)];
-  const wave = range(97).map((i): Point => [start + i * 2, CENTER - r * Math.sin(angle - i * 0.075)]);
-  return {
-    radius: line([circle, tip]),
-    triangle: polygon([circle, tip, [tip[0], CENTER]]),
-    link: line([tip, [start, tip[1]]]),
-    wave: line(wave),
-    tip,
-    degrees: Math.floor((angle * 360) / TAU),
-    value: Math.sin(angle),
-  };
+/** One hill line: two sine waves added together. The hills in front are lower and move a little faster. */
+export function dune(layer: number, time: number) {
+  const height = (x: number) =>
+    218 + layer * 44 + (30 - layer * 3) * Math.sin(x / (92 - layer * 8) + layer * 2.2 + time * 0.03 * (layer + 1)) + 11 * Math.sin(x / 41 + layer * 4 - time * 0.04);
+  return `${line(range(51).map((i): Point => [i * 8, height(i * 8)]))}V400H0Z`;
 }
 
 /* ------------------------------------ Timer ------------------------------------ */
 
-/** The slice of time left. A whole turn takes 24 seconds. */
+/** The slice of time left. A whole turn takes 90 seconds. */
 export function timer(time: number) {
-  const left = 1 - ((time / 24 + 0.2) % 1);
+  const left = 1 - ((time / 90 + 0.3) % 1);
   const angle = left * TAU;
   const end: Point = [CENTER + 150 * Math.sin(angle), CENTER - 150 * Math.cos(angle)];
-  const seconds = Math.ceil(left * 45 * 60);
   return {
     slice: `M200 200V50A150 150 0 ${angle > Math.PI ? 1 : 0} 1 ${end[0].toFixed(1)} ${end[1].toFixed(1)}Z`,
     end,
-    label: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
   };
 }
-
-export const timerMarks = range(12)
-  .map((i) => (i * TAU) / 12)
-  .map((a) => line([[CENTER + 168 * Math.sin(a), CENTER - 168 * Math.cos(a)], [CENTER + 182 * Math.sin(a), CENTER - 182 * Math.cos(a)]]))
-  .join("");
-
-/* ------------------------------ Spiral of Theodorus ----------------------------- */
-
-export const SPIRAL_STEPS = 16;
-
-/** Right triangles, each built on the one before: their long sides are √2, √3, √4... */
-export const spiralTriangles = (() => {
-  let angle = -0.9;
-  return range(SPIRAL_STEPS).map((i) => {
-    const n = i + 1;
-    const at = (length: number, a: number): Point => [CENTER + 8 + 43 * length * Math.cos(a), CENTER + 14 - 43 * length * Math.sin(a)];
-    const next = angle + Math.atan(1 / Math.sqrt(n));
-    const path = polygon([at(0, 0), at(Math.sqrt(n), angle), at(Math.sqrt(n + 1), next)]);
-    angle = next;
-    return path;
-  });
-})();
-
-/** How many triangles are visible: one more every 0.6 s, a pause, then again. */
-export const spiralCount = (time: number) => Math.min(SPIRAL_STEPS, 1 + (Math.floor(time / 0.6 + 9) % (SPIRAL_STEPS + 6)));
 
 /* ------------------------------------- Cube ------------------------------------- */
 
@@ -146,9 +108,9 @@ const faces: Point3[][] = ([[0, 1, 2], [1, 2, 0], [2, 0, 1]] as const).flatMap((
   ),
 );
 
-/** A turning cube: for each of its six faces, the path and whether we see it from outside. */
+/** A turning cube: for each of its six faces, the path, whether we see it from outside, and how much light falls on it. */
 export function cube(time: number) {
-  const turn = time * 0.45 + 0.5;
+  const turn = time * 0.12 + 0.5;
   return faces.map((face) => {
     const points = face.map(([x, y, z]) =>
       lean([x * Math.cos(turn) + z * Math.sin(turn), y, z * Math.cos(turn) - x * Math.sin(turn)], 0.55),
@@ -156,6 +118,7 @@ export function cube(time: number) {
     return {
       path: polygon(points.map(([x, y]) => [CENTER + 104 * x, CENTER - 104 * y])),
       visible: points.reduce((sum, point) => sum + point[2], 0) > 0,
+      light: 0.42 + 0.14 * points.reduce((sum, [x, y, z]) => sum - 0.45 * x + 0.8 * y + 0.4 * z, 0),
     };
   });
 }
@@ -179,7 +142,7 @@ export function focusPoints(time: number): Point[] {
     const down = curveY(x) - 30;
     const back = Math.hypot(x - FOCUS[0], curveY(x) - FOCUS[1]);
     return [0, 0.5].map((delay): Point => {
-      const walked = ((time * 0.22 + delay) % 1) * (down + back);
+      const walked = ((time * 0.07 + delay) % 1) * (down + back);
       if (walked < down) return [x, 30 + walked];
       const part = (walked - down) / back;
       return [x + (FOCUS[0] - x) * part, curveY(x) + (FOCUS[1] - curveY(x)) * part];

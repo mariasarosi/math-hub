@@ -7,8 +7,9 @@
 @theme inline {
   --font-sans: var(--font-hanken);
   --font-heading: var(--font-jost);
+  --font-display: var(--font-newsreader); /* large titles on the landing and login pages */
 
-  --color-board: #6b3037; /* burgundy: dark panels and slides */
+  --color-board: #6b3037; /* burgundy: dark panels */
   --color-rose: #d4a59a;
   --color-cream: #f3e8c8;
   --color-paper: #fbf9f6; /* off-white: page background */
@@ -74,17 +75,20 @@
     @apply w-full rounded-[0.625rem] border border-field bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
   }
 
-  /* The landing page: each section fills the screen and scrolling stops at the next one. */
-  .slide { @apply min-h-dvh; }
-  @media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
-    html:has(.slides) { scroll-snap-type: y mandatory; scroll-padding-top: 0; scroll-behavior: smooth; }
-    .slide { scroll-snap-align: start; }
+  /* The landing page: a dark sky, a light sheet with a glowing edge, and see-through panels on it. */
+  html:has(.night) { background: #1b0a0d; scroll-behavior: smooth; }
+  .night {
+    background: radial-gradient(60rem 46rem at 78% 24rem, #59262d 0%, #35151a 45%, transparent 100%), radial-gradient(50rem 60rem at 0% 100%, #4a1f25 0%, transparent 100%), #1b0a0d;
   }
+  .sheet {
+    background: linear-gradient(160deg, #e2c0b4 0%, #f3e2d5 45%, #ecd3c7 100%);
+    box-shadow: 0 0 0 1px #f3d9cd, 0 0 14px rgb(243 190 176 / 0.55), 0 0 90px rgb(212 165 154 / 0.35);
+  }
+  .panel { @apply rounded-[1.25rem] border border-white/55 bg-white/25; }
+  .btn-rose { @apply bg-rose text-ink hover:bg-[#e6bdb2]; }
 
   /* Entrances on the landing page. They run once. */
-  .rise { animation: rise 700ms var(--ease-out) backwards; }
-  .slides[data-ready] .slide:not([data-seen]) .preview { opacity: 0; transform: translateY(24px); }
-  .preview { transition: opacity 600ms var(--ease-out) 120ms, transform 600ms var(--ease-out) 120ms; }
+  .rise { animation: rise 800ms var(--ease-out) backwards; }
 
   /* Confirmation windows grow in gently and leave faster than they came. */
   dialog { opacity: 0; transform: scale(0.97); transition: opacity 150ms, transform 150ms, overlay 150ms allow-discrete, display 150ms allow-discrete; transition-timing-function: var(--ease-out); }
