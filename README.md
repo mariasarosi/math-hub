@@ -6,7 +6,7 @@
 
 An online tutoring platform for students preparing for the Romanian national math exams (Evaluarea Națională and Bacalaureat). The teacher publishes lessons, gives timed tests and holds live video classes. Students see what comes next and how much is left. The interface is in Romanian.
 
-![Landing page with a turning globe](docs/screenshots/landing.png)
+![Landing page with a glowing sphere](docs/screenshots/landing.jpg)
 
 ## Features
 
@@ -43,7 +43,7 @@ Open http://localhost:3000 and create an account. **The first account is the tea
 | Part | Technology |
 | --- | --- |
 | App | Next.js 16 (App Router, Server Actions), React 19, TypeScript |
-| Design | Tailwind CSS 4, KaTeX, SVG figures drawn from their equations |
+| Design | Tailwind CSS 4, KaTeX, SVG and canvas figures drawn from their equations |
 | Data | PostgreSQL with Drizzle ORM; PGlite (embedded Postgres) for local use |
 | Live video | WebRTC, directly between browsers |
 | Assistant | BM25 search, Anthropic API (optional) |

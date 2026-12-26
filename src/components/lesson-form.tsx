@@ -4,6 +4,7 @@ import { useDeferredValue, useState } from "react";
 import Link from "next/link";
 import { saveLesson } from "@/server/actions/resources";
 import { SubmitButton } from "./buttons";
+import { Note } from "./hand";
 import { Markdown } from "./markdown";
 import { Field, FormError } from "./ui";
 import { useFormAction } from "./use-form-action";
@@ -59,7 +60,7 @@ export function LessonForm({ lesson, chapters }: { lesson?: Lesson; chapters: { 
           <textarea {...bind("content")} spellCheck={false} className="input min-h-[32rem] resize-y font-mono text-[15px] leading-relaxed" />
         </Field>
         <section aria-label="Previzualizare" className="min-w-0">
-          <p className="mb-1.5 text-[15px] font-semibold">Așa o vede elevul</p>
+          <p className="mb-1.5 flex h-[1.4rem] items-center"><Note arrow="down">așa o vede elevul</Note></p>
           <div className="card min-h-[32rem] p-6"><Markdown small>{preview}</Markdown></div>
         </section>
       </div>

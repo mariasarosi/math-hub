@@ -20,9 +20,11 @@ Intră cu contul tău. De acolo adaugi și modifici lecții, capitole, fișiere 
 | Vreau să schimb | Deschid fișierul |
 | --- | --- |
 | Culorile din toată aplicația | `src/app/globals.css`, lista de sus |
-| Slide-urile primei pagini: titlu, text, culoare, ordine | `src/app/page.tsx`, lista `slides` |
-| Cardurile albe de pe slide-uri | `src/components/previews.tsx` |
-| Culorile figurilor care se mișcă | `src/components/figures.tsx` |
+| Textele primei pagini și ordinea cardurilor | `src/app/page.tsx`, lista `cards` |
+| Sfera luminoasă: viteză, culori | `src/lib/glow.ts`, `TURN_SECONDS` este timpul unei rotații |
+| Întrebarea de pe prima pagină | `src/components/question-preview.tsx` |
+| Notițele scrise de mână | `src/components/hand.tsx`. În pagini apar ca `<Note>text</Note>`; pune cel mult una sau două pe pagină |
+| Imaginile de pe carduri și culorile lor | `src/components/scenes.tsx` |
 | Forma și viteza figurilor | `src/lib/figures.ts` |
 | Meniul din stânga | `src/components/nav.tsx` |
 | Logoul | `src/components/logo.tsx` și `src/app/icon.svg` |

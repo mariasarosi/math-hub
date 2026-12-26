@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, FileText, Image as ImageIcon } from "lucide-react";
 import { ConfirmButton, SubmitButton } from "@/components/buttons";
+import { Note } from "@/components/hand";
 import { Markdown } from "@/components/markdown";
 import { Badge, PageHeader } from "@/components/ui";
 import { UploadForm } from "@/components/upload-form";
@@ -39,7 +40,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         </article>
         {sections.length > 1 && (
           <nav aria-label="Cuprinsul lecției" className="sticky top-10 hidden xl:block">
-            <p className="mb-2 font-semibold">În lecție</p>
+            <p className="mb-2"><Note arrow="down">în lecția asta</Note></p>
             <ol className="border-l border-line">
               {sections.map((section) => (
                 <li key={section}><a href={`#${slugify(section)}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-muted hover:border-brand hover:text-brand-dark">{section}</a></li>

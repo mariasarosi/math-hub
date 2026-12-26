@@ -28,10 +28,10 @@ export default async function GradingPage({ params }: { params: Promise<{ id: st
             <ReviewedAnswer key={item.question.id} item={item} number={index + 1}>
               <div className="grid gap-4 sm:grid-cols-[9rem_1fr]">
                 <Field label={`Puncte din ${formatNumber(item.question.points)}`}>
-                  <input name={`points-${item.question.id}`} inputMode="decimal" required defaultValue={item.answer.points === null ? "" : formatNumber(item.answer.points)} className="input font-semibold text-pen" />
+                  <input name={`points-${item.question.id}`} inputMode="decimal" required defaultValue={item.answer.points === null ? "" : formatNumber(item.answer.points)} className="input py-1.5 font-hand text-2xl text-pen" />
                 </Field>
                 <Field label="Observație">
-                  <input name={`comment-${item.question.id}`} maxLength={2000} defaultValue={item.answer.comment} className="input text-pen" />
+                  <input name={`comment-${item.question.id}`} maxLength={2000} defaultValue={item.answer.comment} className="input py-1.5 font-hand text-2xl text-pen" />
                 </Field>
               </div>
             </ReviewedAnswer>

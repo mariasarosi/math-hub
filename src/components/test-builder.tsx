@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { saveTest, type TestInput } from "@/server/actions/tests";
+import { Note } from "./hand";
 import { Markdown } from "./markdown";
 import { Field, FormError } from "./ui";
 
@@ -125,7 +126,7 @@ export function TestBuilder({ test }: { test?: Test }) {
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="btn btn-secondary" onClick={() => setQuestions((old) => [...old, emptyQuestion("choice")])}><Plus className="size-4" aria-hidden="true" /> Grilă</button>
         <button type="button" className="btn btn-secondary" onClick={() => setQuestions((old) => [...old, emptyQuestion("open")])}><Plus className="size-4" aria-hidden="true" /> Răspuns scris</button>
-        <p className="ml-auto font-semibold tabular-nums">Total: {String(total).replace(".", ",")} puncte</p>
+        <p className="ml-auto"><Note>total: {String(total).replace(".", ",")} puncte + 1 din oficiu</Note></p>
       </div>
 
       <FormError message={error} />

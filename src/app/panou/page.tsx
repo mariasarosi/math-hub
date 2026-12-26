@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, CircleCheck, Video } from "lucide-react";
 import { AttemptList } from "@/components/attempt-list";
 import { Sphere } from "@/components/figures";
+import { Note } from "@/components/hand";
 import { InviteButton } from "@/components/invite-button";
 import { StudentTable } from "@/components/student-table";
 import { Avatar, PageHeader, ProgressBar, ProgressPie, Stats } from "@/components/ui";
@@ -37,7 +38,7 @@ function Hero({ label, title, text, children }: { label: string; title: string; 
         <p className="text-chalk-dim">{label}</p>
         <h2 className="mt-2 text-3xl leading-[1.15] font-medium text-cream">{title}</h2>
         <p className="mt-3 text-base">{text}</p>
-        {children && <div className="mt-7">{children}</div>}
+        {children && <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">{children}</div>}
       </div>
     </section>
   );
@@ -56,6 +57,7 @@ async function StudentHome({ user }: { user: CurrentUser }) {
         {next ? (
           <Hero label={`Urmează în ${next.chapterTitle}`} title={next.title} text={next.summary}>
             <Link href={`/panou/resurse/${next.id}`} className="btn btn-light">Deschide lecția <ArrowRight className="size-4" aria-hidden="true" /></Link>
+            <Note arrow="left" className="text-cream">{progress.doneCount > 0 ? "aici ai rămas" : "începe de aici"}</Note>
           </Hero>
         ) : progress.lessonCount > 0 ? (
           <Hero label="Felicitări" title="Ai parcurs toată materia" text="Recapitulează lecțiile sau exersează la teste." />
@@ -124,6 +126,7 @@ async function TeacherHome({ user }: { user: CurrentUser }) {
         {header}
         <Hero label="Totul este pregătit" title="Invită primul elev" text="Trimite-i linkul. După ce își face cont, apare aici și îi poți da teste.">
           <InviteButton className="btn-light" />
+          <Note arrow="left" className="text-cream">începe de aici</Note>
         </Hero>
         <h2 className="section-title mt-9">Până atunci</h2>
         <ul className="card divide-y divide-line overflow-hidden">
@@ -145,7 +148,7 @@ async function TeacherHome({ user }: { user: CurrentUser }) {
       {header}
       <Stats
         items={[
-          { label: "De corectat", value: String(toGrade.length), detail: toGrade.length === 1 ? "lucrare" : "lucrări" },
+          { label: "De corectat", value: String(toGrade.length), circled: toGrade.length > 0, detail: toGrade.length === 1 ? "lucrare" : "lucrări" },
           { label: "Elevi", value: String(students.length), detail: students.length === 1 ? "cont activ" : "conturi active" },
           { label: "Media la teste", value: grades.length ? formatGrade(average) : "–", detail: `din ${count(grades.length, "notă", "note")}` },
           { label: "Lecții publicate", value: String(lessons.length), detail: `în ${count(chapters.length, "capitol", "capitole")}` },
@@ -159,6 +162,7 @@ async function TeacherHome({ user }: { user: CurrentUser }) {
             {toGrade.length === 0 ? (
               <p className="card flex items-center gap-2.5 px-5 py-4 text-muted">
                 <CircleCheck className="size-5 text-brand" aria-hidden="true" /> Toate lucrările sunt corectate.
+                <Note className="ml-auto text-brand">gata pe azi!</Note>
               </p>
             ) : (
               <ul className="card divide-y divide-line overflow-hidden">

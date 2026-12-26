@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, LoaderCircle, Timer, TriangleAlert } from "lucide-react";
 import { saveAnswers } from "@/server/actions/tests";
+import { Note } from "./hand";
 import { Markdown } from "./markdown";
 
 type Question = { id: string; kind: "choice" | "open"; prompt: string; points: number; options: string[]; choice: number | null; text: string };
@@ -119,7 +120,7 @@ export function TestRunner({ attemptId, questions, remainingMs }: { attemptId: s
               </fieldset>
             ) : (
               <label className="mt-5 block">
-                <span className="mb-1.5 block text-[15px] font-semibold">Rezolvarea ta</span>
+                <span className="mb-1.5 flex items-center gap-3 text-[15px] font-semibold">Rezolvarea ta <Note>scrie și pașii</Note></span>
                 <textarea
                   rows={6}
                   disabled={locked}

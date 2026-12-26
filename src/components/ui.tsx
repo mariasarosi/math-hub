@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { formatGrade, initials } from "@/lib/format";
+import { Note, PenLoop } from "./hand";
 
 /** Small building blocks shared by all pages. */
 
@@ -80,8 +81,29 @@ const shapes = [
 ];
 const shapeColors = ["fill-rose", "fill-cream", "fill-board"];
 
-/** A small geometric figure that marks a chapter. */
-export function Shape({ index }: { index: number }) {
+/* What is measured on each figure above: a line, a letter and the place of the letter. */
+const measures = [
+  { line: "M20 20 32 8", letter: "r", x: 16.5, y: 13.5 },
+  { line: "M20 5v29", letter: "h", x: 22, y: 29 },
+  { line: "", letter: "a", x: 40, y: 23 },
+  { line: "M3 33h34", letter: "d", x: 17, y: 43 },
+  { line: "M20 20 35 11M20 20 35 29", letter: "60°", x: 25, y: 22.5 },
+];
+
+/** A geometric figure that marks a chapter. The large one is measured by hand, like in a notebook. */
+export function Shape({ index, large = false }: { index: number; large?: boolean }) {
+  const { line, letter, x, y } = measures[index % measures.length];
+  if (large) {
+    return (
+      <svg viewBox="0 0 48 46" aria-hidden="true" className="h-24 shrink-0 overflow-visible stroke-board" strokeWidth="0.9" strokeLinejoin="round" strokeLinecap="round">
+        <g className={shapeColors[index % shapeColors.length]}>{shapes[index % shapes.length]}</g>
+        <g className={index % shapeColors.length === 2 && letter !== "a" ? "fill-cream stroke-cream" : "fill-board stroke-board"}>
+          <path d={line} fill="none" strokeDasharray="1.6 1.8" />
+          <text x={x} y={y} fontSize={letter.length > 1 ? 7 : 10} className="stroke-none font-hand">{letter}</text>
+        </g>
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" className={`size-10 shrink-0 stroke-board ${shapeColors[index % shapeColors.length]}`} strokeWidth="1.5" strokeLinejoin="round">
       {shapes[index % shapes.length]}
@@ -89,14 +111,16 @@ export function Shape({ index }: { index: number }) {
   );
 }
 
-/** A row of numbers inside one card. */
-export function Stats({ items }: { items: { label: string; value: string; detail: string }[] }) {
+/** A row of numbers inside one card. A circled number is one that needs attention. */
+export function Stats({ items }: { items: { label: string; value: string; detail: string; circled?: boolean }[] }) {
   return (
     <dl className={`card grid grid-cols-2 gap-px overflow-hidden bg-line ${items.length === 4 ? "lg:grid-cols-4" : "max-sm:grid-cols-1 sm:grid-cols-3"}`}>
-      {items.map(({ label, value, detail }) => (
+      {items.map(({ label, value, detail, circled }) => (
         <div key={label} className="bg-white px-5 py-4">
           <dt className="font-medium">{label}</dt>
-          <dd className="mt-2 font-heading text-3xl leading-none font-medium tabular-nums">{value}</dd>
+          <dd className="mt-2 font-heading text-3xl leading-none font-medium tabular-nums">
+            <span className="relative">{value}{circled && <PenLoop className="absolute -top-1 -left-4 h-[calc(100%+0.5rem)] w-[calc(100%+2rem)] text-pen" />}</span>
+          </dd>
           <dd className="mt-1.5 text-sm text-muted">{detail}</dd>
         </div>
       ))}
@@ -125,12 +149,13 @@ export function Avatar({ name }: { name: string }) {
   );
 }
 
-export function EmptyState({ icon: Icon, title, text, children }: { icon: LucideIcon; title: string; text: string; children?: React.ReactNode }) {
+export function EmptyState({ icon: Icon, title, text, note, children }: { icon: LucideIcon; title: string; text: string; note?: string; children?: React.ReactNode }) {
   return (
     <div className="card flex flex-col items-center px-6 py-14 text-center">
       <Icon className="size-8 text-brand" strokeWidth={1.75} aria-hidden="true" />
       <h2 className="mt-4 text-xl font-medium">{title}</h2>
       <p className="mt-1.5 max-w-md text-muted">{text}</p>
+      {note && <p className="mt-4"><Note>{note}</Note></p>}
       {children && <div className="mt-6">{children}</div>}
     </div>
   );

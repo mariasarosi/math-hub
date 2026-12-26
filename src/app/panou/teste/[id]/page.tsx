@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ConfirmButton, SubmitButton } from "@/components/buttons";
+import { Note } from "@/components/hand";
 import { Markdown } from "@/components/markdown";
 import { Avatar, Badge, Grade, PageHeader } from "@/components/ui";
 import { requireTeacher } from "@/lib/auth";
@@ -20,6 +21,7 @@ export default async function TestPage({ params }: { params: Promise<{ id: strin
   if (!test) notFound();
 
   const canEdit = attempts.every((attempt) => !attempt.startedAt);
+  const total = test.questions.reduce((sum, question) => sum + question.points, 0);
   const available = students.filter((student) => !attempts.some((attempt) => attempt.studentId === student.id));
 
   return (
@@ -77,7 +79,7 @@ export default async function TestPage({ params }: { params: Promise<{ id: strin
       </section>
 
       <section className="mt-12">
-        <h2 className="section-title">Întrebări</h2>
+        <h2 className="section-title flex flex-wrap items-center gap-x-3">Întrebări <Note>{formatNumber(total)} puncte + 1 din oficiu</Note></h2>
         {!canEdit && <p className="mb-4 text-muted">Un elev a început testul, așa că întrebările nu mai pot fi schimbate.</p>}
         <ol className="card divide-y divide-line overflow-hidden">
           {test.questions.map((question, index) => (
